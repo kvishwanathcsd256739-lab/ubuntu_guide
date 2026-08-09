@@ -60,6 +60,7 @@ class StudentProgress {
   final int streakCount;
   final DateTime? lastActiveDate;
   final List<String> completedLessonIds;
+  final List<String> completedLabIds;
   final Map<String, int> conceptMastery; // e.g. {"SSH": 85, "chmod": 40}
   final List<String> unlockedLevelIds;
   final List<ReviewItem> reviewQueue;
@@ -71,6 +72,7 @@ class StudentProgress {
     this.streakCount = 0,
     this.lastActiveDate,
     required this.completedLessonIds,
+    required this.completedLabIds,
     required this.conceptMastery,
     required this.unlockedLevelIds,
     required this.reviewQueue,
@@ -82,6 +84,7 @@ class StudentProgress {
     int? streakCount,
     DateTime? lastActiveDate,
     List<String>? completedLessonIds,
+    List<String>? completedLabIds,
     Map<String, int>? conceptMastery,
     List<String>? unlockedLevelIds,
     List<ReviewItem>? reviewQueue,
@@ -93,6 +96,7 @@ class StudentProgress {
       streakCount: streakCount ?? this.streakCount,
       lastActiveDate: lastActiveDate ?? this.lastActiveDate,
       completedLessonIds: completedLessonIds ?? this.completedLessonIds,
+      completedLabIds: completedLabIds ?? this.completedLabIds,
       conceptMastery: conceptMastery ?? this.conceptMastery,
       unlockedLevelIds: unlockedLevelIds ?? this.unlockedLevelIds,
       reviewQueue: reviewQueue ?? this.reviewQueue,
@@ -107,6 +111,7 @@ class StudentProgress {
       streakCount: 0,
       lastActiveDate: null,
       completedLessonIds: [],
+      completedLabIds: [],
       conceptMastery: {},
       unlockedLevelIds: ['level_01'], // Level 1 unlocked by default
       reviewQueue: [],
@@ -121,6 +126,7 @@ class StudentProgress {
       'streakCount': streakCount,
       'lastActiveDate': lastActiveDate?.toIso8601String(),
       'completedLessonIds': completedLessonIds,
+      'completedLabIds': completedLabIds,
       'conceptMastery': conceptMastery,
       'unlockedLevelIds': unlockedLevelIds,
       'reviewQueue': reviewQueue.map((item) => item.toJson()).toList(),
@@ -135,6 +141,7 @@ class StudentProgress {
       streakCount: json['streakCount'] ?? 0,
       lastActiveDate: json['lastActiveDate'] != null ? DateTime.parse(json['lastActiveDate']) : null,
       completedLessonIds: List<String>.from(json['completedLessonIds'] ?? []),
+      completedLabIds: List<String>.from(json['completedLabIds'] ?? []),
       conceptMastery: Map<String, int>.from(json['conceptMastery'] ?? {}),
       unlockedLevelIds: List<String>.from(json['unlockedLevelIds'] ?? ['level_01']),
       reviewQueue: (json['reviewQueue'] as List?)

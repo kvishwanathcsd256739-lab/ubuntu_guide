@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../domain/models/learning_models.dart';
+import '../../domain/models/lab_models.dart';
 import '../../services/learning/learning_controller.dart';
 import '../lessons/lesson_screen.dart';
+import 'lab_screen.dart';
 
 class LearningPathScreen extends StatelessWidget {
   final LearningController controller;
@@ -225,8 +227,144 @@ class LearningPathScreen extends StatelessWidget {
               }).toList(),
             ),
           ),
+          _buildLabsSection(context, module, theme),
         ],
       ),
     );
+  }
+
+  Widget _buildLabsSection(BuildContext context, LinuxModule module, ThemeData theme) {
+    final labs = _getLabsForModule(module.id);
+    if (labs.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(left: 18.0, top: 12.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            "PRACTICAL LAB CHALLENGES",
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: const Color(0xFF77216F),
+              fontWeight: FontWeight.bold,
+              letterSpacing: 0.5,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Column(
+            children: labs.map((lab) {
+              final isCompleted = controller.isLabCompleted(lab.id);
+
+              return Container(
+                margin: const EdgeInsets.only(bottom: 8.0),
+                child: InkWell(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => LabScreen(
+                          lab: lab,
+                          controller: controller,
+                        ),
+                      ),
+                    );
+                  },
+                  borderRadius: BorderRadius.circular(6),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: theme.brightness == Brightness.dark
+                          ? const Color(0xFF1E1424)
+                          : const Color(0xFFFAF5FC),
+                      border: Border.all(
+                        color: isCompleted ? Colors.green.withOpacity(0.5) : const Color(0xFF77216F).withOpacity(0.3),
+                        width: 1.5,
+                      ),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  const Icon(Icons.science_outlined, size: 16, color: Color(0xFF77216F)),
+                                  const SizedBox(width: 6),
+                                  Expanded(
+                                    child: Text(
+                                      lab.title,
+                                      style: theme.textTheme.bodyLarge?.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        color: const Color(0xFF77216F),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                lab.objective,
+                                style: theme.textTheme.bodyMedium?.copyWith(fontSize: 12),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          isCompleted ? Icons.check_circle : Icons.arrow_forward_ios,
+                          color: isCompleted ? Colors.green : const Color(0xFF77216F),
+                          size: isCompleted ? 22 : 14,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  List<LinuxLab> _getLabsForModule(String moduleId) {
+    if (moduleId == 'mod_02_1') {
+      return [
+        LinuxLab(
+          id: 'lab_02',
+          title: 'Lab Challenge: Structured Projects',
+          scenario: 'You are setting up a development workspace for your new Python project. You need to create clean compartments for scripts.',
+          objective: 'Create the directory path /home/student/projects/python and touch a new empty file main.py inside it.',
+          hint: 'Use the "mkdir -p" command to create the folders, then "touch projects/python/main.py".',
+        ),
+      ];
+    }
+    if (moduleId == 'mod_04_1') {
+      return [
+        LinuxLab(
+          id: 'lab_03',
+          title: 'Lab Challenge: Clear the Logs',
+          scenario: 'Your workspace download folder is cluttered with temporary log metrics. The file old_report.txt is taking up space.',
+          objective: 'Delete the file /home/student/Downloads/old_report.txt permanently using the shell command prompt.',
+          hint: 'Use the "rm" command targeting the Downloads folder: "rm Downloads/old_report.txt".',
+        ),
+      ];
+    }
+    if (moduleId == 'mod_05_1') {
+      return [
+        LinuxLab(
+          id: 'lab_01',
+          title: 'Lab Challenge: Make It Executable',
+          scenario: 'A shell script setup.sh exists in your home directory, but trying to execute it returns permission denied.',
+          objective: 'Modify the permissions of the file /home/student/setup.sh so the user owner has full permissions (rwx), the group has read and execute (r-x), and others have no permissions (750).',
+          hint: 'Calculate the numeric permission sum (Owner 7, Group 5, Others 0 = 750) and run "chmod 750 setup.sh" or symbolically "chmod u=rwx,g=rx,o= setup.sh".',
+        ),
+      ];
+    }
+    return [];
   }
 }

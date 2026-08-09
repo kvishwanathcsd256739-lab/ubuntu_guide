@@ -236,4 +236,26 @@ class LearningController extends ChangeNotifier {
     await _repository.saveStudentProgress(_progress!);
     notifyListeners();
   }
+
+  /// Mark a lab as completed and award XP
+  Future<void> completeLab(String labId, int xpReward) async {
+    if (_progress == null) return;
+    if (_progress!.completedLabIds.contains(labId)) return; // Already completed
+
+    final updatedLabs = List<String>.from(_progress!.completedLabIds)..add(labId);
+    final updatedXp = _progress!.xp + xpReward;
+
+    _progress = _progress!.copyWith(
+      completedLabIds: updatedLabs,
+      xp: updatedXp,
+    );
+
+    await _repository.saveStudentProgress(_progress!);
+    notifyListeners();
+  }
+
+  /// Checks if a lab is completed
+  bool isLabCompleted(String labId) {
+    return _progress?.completedLabIds.contains(labId) ?? false;
+  }
 }
