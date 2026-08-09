@@ -7,8 +7,8 @@
 
 ## Current Status
 
-* **Current Milestone**: Milestone 2: Curriculum Integration & Offline Persistence (Complete!)
-* **Current Phase**: Phase 2: Learning Engine Integration
+* **Current Milestone**: Milestone 3: Spaced Repetition & Daily Plan (Complete!)
+* **Current Phase**: Phase 3: Review Engine Integration
 * **Last Updated**: August 10, 2026
 
 ---
@@ -24,27 +24,30 @@
 
 ### 📚 Phase 2: Curriculum Integration & Offline Persistence (Completed!)
 - [x] Transition from in-memory to persistent storage (`shared_preferences` integration)
-- [x] Add dynamic level-unlocking system (completing all lessons in a level unlocks the next level)
-- [x] Feed complete curriculum structure for Levels 01 to 05:
-  - **Level 1: Linux Fundamentals** (Kernel, GNU/Linux, Ubuntu Server/Desktop, Server Dominance)
-  - **Level 2: Terminal Fundamentals** (Opening terminal, prompt vars, cd, ls, pwd, arguments, flags)
-  - **Level 3: Linux Filesystem** (Unified Root /, FHS, /etc configuration folder, /bin user executable folder, /home workspaces)
-  - **Level 4: Files & Directories** (touch, mkdir, cp, mv, rm CRUD actions, cat, less, head, tail view utilities)
-  - **Level 5: Permissions** (rwx permissions, user/group/others, chmod symbolic modifiers, numeric 755/644 calculations)
+- [x] Add dynamic level-unlocking system
+- [x] Feed complete curriculum structure for Levels 01 to 05
 - [x] Formulate quiz questions testing comprehension (multiple-choice and true/false) for all Levels 1-5
 - [x] Integrate mock testing in `widget_test.dart` to verify persistent loading layers
 
-### 🔄 Phase 3: Spaced Repetition & Daily Plan (Milestone 3 - Next)
-- [ ] Develop Spaced Repetition Service (Leitner or SuperMemo-2 scheduling model)
-- [ ] Create Daily Plan Generator (creating dynamic learning/review pipelines)
-- [ ] Implement Review Mode screen (rendering active-recall question cards)
-- [ ] Add Streaks & Daily Goals checking systems
+### 🔄 Phase 3: Spaced Repetition & Daily Plan (Completed!)
+- [x] Develop `SpacedRepetitionService` implementing a Leitner Box scheduling model (Box 1: 1 day, Box 2: 3 days, Box 3: 7 days, Box 4: 14 days, Box 5: 30 days)
+- [x] Create dynamic Daily Plan Generator on `HomeScreen` (scans incomplete lessons and review queues to suggest tasks dynamically)
+- [x] Implement interactive Review Mode screen in `ReviewScreen` (active-recall flashcard interfaces supporting card flips, concept reference definitions, and Correct/Incorrect self-ratings)
+- [x] Connect lesson completions to the review scheduler (completing a lesson extracts and adds concepts to the spaced repetition queue automatically)
+- [x] Verify compilation and pass automated tests (`widget_test.dart` passes)
+
+### 👤 Phase 4: User Profile, Gamification & Settings (Milestone 4 - Next)
+- [ ] Build User Profile and Learning Statistics dashboard
+- [ ] Implement Achievements system (badges, milestones)
+- [ ] Add font-size scaling controls or details
+- [ ] Implement Data Backup (JSON Export / Import)
 
 ---
 
 ## Completed Milestones
-* **Milestone 1 — App Shell & Foundation**: App structures, adaptive shells, custom dark themes, mock repositories, and test suits.
-* **Milestone 2 — Curriculum & Persistence**: Full Levels 1-5 curriculum lessons and database question integrations, persistent user save states, and level unlock workflows.
+* **Milestone 1 — App Shell & Foundation**: App structures, adaptive layouts, brand themes, navigation patterns, and test suites.
+* **Milestone 2 — Curriculum & Persistence**: Levels 1-5 lesson curriculum datasets, persistent user saving, and dynamic level unlocking.
+* **Milestone 3 — Spaced Repetition Engine**: Leitner box scheduling services, dynamic daily home agendas, active-recall card deck interfaces, and progress save systems.
 
 ---
 
@@ -54,5 +57,5 @@
 ---
 
 ## Next Recommended Tasks
-1. **Interactive Review**: Review how the database holds state after completing Lesson 1 & Lesson 2 and scoring quiz questions.
-2. **Review Screen Setup (Milestone 3)**: Replace the Spaced Repetition static placeholder screen with an active recall system.
+1. **Visual Testing (Your Turn!)**: Open the app, complete a lesson, and return to the dashboard. You will see the new concepts added to the Spaced Repetition boxes in the Review panel!
+2. **Setup Milestone 4 (Profile & Statistics)**: Begin building the profile dashboard stats, achievements milestones, and local JSON backup exports.

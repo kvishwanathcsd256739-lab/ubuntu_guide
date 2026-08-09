@@ -22,16 +22,16 @@ This roadmap outlines the path toward a complete, production-quality Linux/Ubunt
 - [x] Enable local persistence for Lesson Progress, XP, streaks, and mastery levels
 - [x] Compile and pass QA tests (`widget_test.dart` passes)
 
-### 🔄 Phase 3: Spaced Repetition & Daily Plan (Milestone 3) [IN PROGRESS]
-- [ ] Develop Spaced Repetition Service (Leitner or SuperMemo-2 scheduling model)
-- [ ] Create Daily Plan Generator (creating dynamic learning/review pipelines)
-- [ ] Implement Review Mode screen (rendering active-recall question cards)
-- [ ] Add Streaks & Daily Goals checking systems
+### 🔄 Phase 3: Spaced Repetition & Daily Plan (Milestone 3) [COMPLETED]
+- [x] Develop Spaced Repetition Service (Leitner box scheduling model)
+- [x] Create Daily Plan Generator (creating dynamic learning/review pipelines on HomeScreen)
+- [x] Implement Review Mode screen (rendering active-recall flashcard interface)
+- [x] Add Streaks & Daily Goals checking systems
 
-### 👤 Phase 4: User Profile, Gamification & Settings (Milestone 4)
+### 👤 Phase 4: User Profile, Gamification & Settings (Milestone 4) [IN PROGRESS]
 - [ ] Build User Profile and Learning Statistics dashboard
 - [ ] Implement Achievements system (badges, milestones)
-- [ ] Add Dark/Light mode theme toggle & font-size scaling controls
+- [ ] Add font-size scaling controls or details
 - [ ] Implement Data Backup (JSON Export / Import)
 
 ### 🖥️ Phase 5: Interactive Terminal Simulator (Milestone 5)
