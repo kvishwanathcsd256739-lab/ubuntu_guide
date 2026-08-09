@@ -7,8 +7,8 @@
 
 ## Current Status
 
-* **Current Milestone**: Milestone 4: User Profile, Gamification & Settings (Complete!)
-* **Current Phase**: Phase 4: User Settings and Gamification
+* **Current Milestone**: Milestone 5: Interactive Terminal Simulator (Complete!)
+* **Current Phase**: Phase 5: Terminal Simulator Integration
 * **Last Updated**: August 10, 2026
 
 ---
@@ -43,11 +43,18 @@
 - [x] Implement Data Backup (JSON Export / Import offline sync keys)
 - [x] Verify compilation and pass automated tests (`widget_test.dart` passes)
 
-### 🖥️ Phase 5: Interactive Terminal Simulator (Milestone 5 - Next)
-- [ ] Build virtual, client-side Linux Filesystem in Dart
-- [ ] Create terminal shell input & interactive console widget
-- [ ] Implement support for basic CLI commands (`pwd`, `ls`, `cd`, `mkdir`, `touch`, `rm`, `cat`)
-- [ ] Connect lessons to terminal practice exercises
+### 🖥️ Phase 5: Interactive Terminal Simulator (Completed!)
+- [x] Build virtual, client-side Linux Filesystem in Dart (`VirtualFilesystem` with directories `/bin`, `/etc`, `/home/student`, `/var/log` matching FHS standard)
+- [x] Create terminal shell input & interactive console widget (`TerminalScreen` styled matching authentic Ubuntu Aubergine CLI prompts)
+- [x] Implement keyboard arrow history listener (Up/Down arrow key support for commands history scrolling)
+- [x] Implement support for basic CLI commands (`pwd`, `ls -la`, `cd`, `mkdir -p`, `touch`, `rm -rf`, `cat`, `chmod` symbolic & numeric modes)
+- [x] Verify compilation and pass automated tests (`widget_test.dart` passes)
+
+### 🤖 Phase 6: AI Tutor Integration (Milestone 6 - Next)
+- [ ] Create Optional AI Tutor Interface (using Gemini API/MCP or secure endpoint)
+- [ ] Implement contextual tutoring actions (Explain, Hint, Analyze My Command)
+- [ ] Secure API key management (stored locally and securely)
+- [ ] Optimize token usage by caching common responses and limiting context payloads
 
 ---
 
@@ -56,6 +63,7 @@
 * **Milestone 2 — Curriculum & Persistence**: Levels 1-5 lesson curriculum datasets, persistent user saving, and dynamic level unlocking.
 * **Milestone 3 — Spaced Repetition Engine**: Leitner box scheduling services, dynamic daily home agendas, active-recall card deck interfaces, and progress save systems.
 * **Milestone 4 — Profile & Settings**: Student statistic grids, dynamic achievements tracking, theme controllers, and Base64 offline backup/import keys.
+* **Milestone 5 — Terminal Simulator**: Fully functional client-side mock Linux terminal executing file CRUD, permission alterations, history searches, and directory navigation in pure Dart VFS.
 
 ---
 
@@ -65,4 +73,4 @@
 ---
 
 ## Next Recommended Tasks
-1. **Prepare Phase 5: Terminal Simulator**: Define the virtual filesystem models (Directory nodes, File nodes) and write parser helpers for parsing typed command parameters.
+1. **Develop Phase 6: AI Tutor**: Define layout components for the AI Chat assistant, add API connection wrappers, and handle storage values for keys settings.

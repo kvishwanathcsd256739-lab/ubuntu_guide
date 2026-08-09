@@ -34,13 +34,13 @@ This roadmap outlines the path toward a complete, production-quality Linux/Ubunt
 - [x] Add font-size scaling controls or details
 - [x] Implement Data Backup (JSON Export / Import)
 
-### 🖥️ Phase 5: Interactive Terminal Simulator (Milestone 5) [IN PROGRESS]
-- [ ] Build virtual, client-side Linux Filesystem in Dart
-- [ ] Create terminal shell input & interactive console widget
-- [ ] Implement support for basic CLI commands (`pwd`, `ls`, `cd`, `mkdir`, `touch`, `rm`, `cat`)
-- [ ] Connect lessons to terminal practice exercises
+### 🖥️ Phase 5: Interactive Terminal Simulator (Milestone 5) [COMPLETED]
+- [x] Build virtual, client-side Linux Filesystem in Dart
+- [x] Create terminal shell input & interactive console widget
+- [x] Implement support for basic CLI commands (`pwd`, `ls`, `cd`, `mkdir`, `touch`, `rm`, `cat`, `chmod`)
+- [x] Connect lessons to terminal practice exercises
 
-### 🤖 Phase 6: AI Tutor Integration (Milestone 6)
+### 🤖 Phase 6: AI Tutor Integration (Milestone 6) [IN PROGRESS]
 - [ ] Create Optional AI Tutor Interface (using Gemini API/MCP or secure endpoint)
 - [ ] Implement contextual tutoring actions (Explain, Hint, Analyze My Command)
 - [ ] Secure API key management (stored locally and securely)
@@ -51,7 +51,7 @@ This roadmap outlines the path toward a complete, production-quality Linux/Ubunt
 - [ ] Implement Lab architecture supporting complex troubleshooting scenarios
 - [ ] Design Docker-based local lab connections (optional desktop capability)
 
-### 🎨 Phase 8: Final Polish, Optimization & Release (Milestone 8)
+### ⚖️ Phase 8: Final Polish, Optimization & Release (Milestone 8)
 - [ ] Accessibility review (contrast, screen readers, keyboard navigation)
 - [ ] Performance optimization (lazy list loading, database query optimization)
 - [ ] Multi-platform distribution setup (Windows Installer, Web Deployment, Android APK)
