@@ -16,21 +16,21 @@ class LearningRepositoryImpl implements LearningRepository {
     LinuxLevel(
       id: 'level_01',
       title: 'Level 01 — Linux Fundamentals',
-      description: 'What is Linux? Compare it to other operating systems and discover its role in cloud computing.',
+      description: 'Establish the core mental models of Linux. Understand operating systems, kernels, and distributions.',
       order: 1,
       moduleIds: ['mod_01_1', 'mod_01_2'],
     ),
     LinuxLevel(
       id: 'level_02',
       title: 'Level 02 — Terminal Fundamentals',
-      description: 'Step into the command-line interface. Demystify prompt variables and standard command syntax.',
+      description: 'Enter the CLI. Learn how standard command prompt layouts work, run basic commands, and navigate directories.',
       order: 2,
       moduleIds: ['mod_02_1'],
     ),
     LinuxLevel(
       id: 'level_03',
       title: 'Level 03 — Linux Filesystem',
-      description: 'Learn FHS (Filesystem Hierarchy Standard). Discover where system files and configurations hide.',
+      description: 'Explore the root tree `/` and the Filesystem Hierarchy Standard (FHS).',
       order: 3,
       moduleIds: ['mod_03_1'],
     ),
@@ -54,77 +54,104 @@ class LearningRepositoryImpl implements LearningRepository {
     LinuxModule(
       id: 'mod_01_1',
       levelId: 'level_01',
-      title: 'Linux Basics',
-      description: 'Origins of the kernel, open-source principles, and GNU systems.',
+      title: 'Linux Core Models',
+      description: 'System startup operations, kernels, and GNU collaboration.',
       lessonIds: ['less_01_1_1', 'less_01_1_2', 'less_01_1_3'],
     ),
     LinuxModule(
       id: 'mod_01_2',
       levelId: 'level_01',
-      title: 'Linux & The Cloud',
-      description: 'Why servers use Ubuntu and the differences between GUI and CLI.',
+      title: 'Operating Environments',
+      description: 'Ubuntu interfaces (Server vs Desktop) and hosting platforms.',
       lessonIds: ['less_01_2_1', 'less_01_2_2'],
     ),
     LinuxModule(
       id: 'mod_02_1',
       levelId: 'level_02',
-      title: 'First Terminal Commands',
-      description: 'Deconstructing the terminal prompt and standard directories.',
+      title: 'The Terminal Interface',
+      description: 'Working with your very first command line prompt.',
       lessonIds: ['less_02_1_1', 'less_02_1_2', 'less_02_1_3'],
     ),
     LinuxModule(
       id: 'mod_03_1',
       levelId: 'level_03',
-      title: 'The Filesystem Tree',
-      description: 'Navigating unified roots and standard Linux folders.',
+      title: 'The Directory Tree',
+      description: 'Unified root directories and standard paths.',
       lessonIds: ['less_03_1_1', 'less_03_1_2'],
     ),
     LinuxModule(
       id: 'mod_04_1',
       levelId: 'level_04',
-      title: 'CRUD Operations',
-      description: 'Creating, copying, renaming, moving, and removing files.',
+      title: 'Managing Directories',
+      description: 'File and folder CRUD commands.',
       lessonIds: ['less_04_1_1', 'less_04_1_2'],
     ),
     LinuxModule(
       id: 'mod_04_2',
       levelId: 'level_04',
-      title: 'File Reading Utilities',
-      description: 'Command line utilities to view file contents.',
+      title: 'Reading Files',
+      description: 'Viewing utilities for configurations and logs.',
       lessonIds: ['less_04_2_1'],
     ),
     LinuxModule(
       id: 'mod_05_1',
       levelId: 'level_05',
-      title: 'Read, Write & Execute',
-      description: 'Understanding permissions flags and numeric octal mapping.',
+      title: 'Access Management',
+      description: 'Permissions flags, ownership, and chmod controls.',
       lessonIds: ['less_05_1_1', 'less_05_1_2', 'less_05_1_3'],
     ),
   ];
 
   final List<Lesson> _lessons = [
-    // ==========================================
+    // ==========================================================
     // LEVEL 1: LINUX FUNDAMENTALS
-    // ==========================================
+    // ==========================================================
     Lesson(
       id: 'less_01_1_1',
       moduleId: 'mod_01_1',
-      title: 'What is Linux?',
-      concepts: ['Linux OS', 'Open Source', 'Distributions'],
-      xpReward: 15,
+      title: 'What Happens When You Boot a Linux PC?',
+      concepts: ['Boot Process', 'BIOS/UEFI', 'GRUB', 'systemd'],
+      xpReward: 20,
       sections: [
         LessonSection(
-          heading: 'The Lego House Analogy',
-          body: 'Operating systems like Windows and macOS are like pre-built, locked houses. You can live in them and move the furniture, but you cannot move the walls, inspect the building blueprints, or modify the foundation. \n\nLinux is like a massive box of Lego blocks. The source code is completely open, meaning you can look at every single brick, change its color, modify its shape, or build an entirely custom room from scratch. Anyone is allowed to inspect, edit, and distribute its core files.',
+          heading: '1. The Problem',
+          body: 'When you press the power button, the screen goes from black to displaying a login prompt. If a system gets stuck on a blank screen during boot, you cannot fix it without knowing exactly which stage is failing. Is it the motherboard? Is it the boot file? Or did a database service freeze?',
         ),
         LessonSection(
-          heading: 'What is an Operating System?',
-          body: 'An operating system (OS) is the software that manages your computer\'s hardware and allows you to interact with it. Linux is a family of Unix-like operating systems. It was created in 1991 by Linus Torvalds, a Finnish college student who wanted a free operating system similar to Unix.',
+          heading: '2. The Analogy: Opening a Factory',
+          body: 'Imagine opening a massive dark factory at 6 AM:\n'
+              '• Stage 1: You flip the main breaker. Electricity flows to machines, but they are idle (Power On).\n'
+              '• Stage 2: A safety inspector checks the floor structures using a hardcoded checklist (BIOS/UEFI).\n'
+              '• Stage 3: The inspector tells the general manager to enter (Bootloader/GRUB).\n'
+              '• Stage 4: The general manager walks in, loads the operational blueprints, and takes control of the machinery (Kernel Init).\n'
+              '• Stage 5: The general manager hires a supervisor to run shifts (systemd/init).\n'
+              '• Stage 6: The supervisor starts specialized departments like security guards (SSH service) and note-takers (Logs).',
         ),
         LessonSection(
-          heading: 'What is a "Distribution" (Distro)?',
-          body: 'Because Linux is open-source, no single company owns it. Instead, various groups package the Linux kernel with graphical desktop interfaces, software tools, and package installation managers to create a complete OS. These pre-packaged versions are called "distributions" or "distros".\n\n• Ubuntu: The most popular distro for beginners and servers, developed by Canonical.\n• Debian: An ultra-stable community distro that Ubuntu is built on top of.\n• Arch Linux: A minimalist distro where the user manually installs and configures every component.',
-          tip: 'Even though Android runs on a modified Linux kernel, we do not call it a Linux distribution because it lacks standard Linux utilities and GNU applications.',
+          heading: '3. Technical Explanation',
+          body: 'The real boot sequence consists of five strict phases:\n\n'
+              '1. **Power-On & POST (Power-On Self-Test)**: UEFI firmware on the motherboard checks components (RAM, CPU) and searches disks for a bootloader.\n'
+              '2. **Bootloader (GRUB)**: UEFI runs GRUB. GRUB copies the Linux Kernel (`vmlinuz`) and initial RAM disk (`initrd`) from storage into RAM.\n'
+              '3. **Kernel Initialization**: The Kernel configures memory and loads drivers. It mounts the root directory `/` in read-only mode to check for errors, then starts `/sbin/init`.\n'
+              '4. **systemd**: The first user process (PID 1). It spawns background system services concurrently.\n'
+              '5. **Login Shell**: Spawns the login screen. Once verified, it executes your shell interpreter (Bash).',
+        ),
+        LessonSection(
+          heading: '4. Hands-on Command',
+          body: 'To see how long the server has been running since the boot sequence initialized, use the `uptime` command:',
+          codeSnippet: 'uptime',
+        ),
+        LessonSection(
+          heading: '5. Internal Explanation',
+          body: 'When you run `uptime`, the program reads statistical metadata directly from the `/proc/uptime` virtual file. The CPU doesn\'t calculate the time from scratch; it reads the elapsed time counter that the Kernel started incrementing during Phase 3 of the boot process.',
+        ),
+        LessonSection(
+          heading: '6. Common Mistakes',
+          body: 'Mistaking the Bootloader (GRUB) for the operating system itself. If GRUB is corrupted, the system shows `grub rescue>`. This means the motherboard works, but the manager cannot locate the Kernel on disk. Reinstalling the entire operating system is unnecessary; you only need to repair the GRUB config.',
+        ),
+        LessonSection(
+          heading: '7. Exercise',
+          body: 'A server turns on, but displays the UEFI setup screen instead of booting Ubuntu. Explain which phase failed, and what you would inspect first (e.g. boot drive settings in UEFI vs GRUB files).',
         ),
       ],
     ),
@@ -132,17 +159,43 @@ class LearningRepositoryImpl implements LearningRepository {
       id: 'less_01_1_2',
       moduleId: 'mod_01_1',
       title: 'The Linux Kernel',
-      concepts: ['Kernel', 'Hardware Management', 'Operating System'],
+      concepts: ['Kernel Space', 'User Space', 'Hardware Interface'],
       xpReward: 20,
       sections: [
         LessonSection(
-          heading: 'The Restaurant Analogy',
-          body: 'Think of a computer as a busy restaurant. The hardware components (CPU, RAM, storage disk) are the chefs in the kitchen. The software programs (your web browser, music player, database) are the customers in the dining area. \n\nThe customers cannot walk into the kitchen and grab food themselves—that would cause chaos. Instead, they give their orders to the Restaurant Manager. \n\nThe Restaurant Manager is the Kernel. It sits between software and hardware, allocating system resources, managing data transfers, and ensuring that no program crashes the computer by hoarding RAM or CPU.',
+          heading: '1. The Problem',
+          body: 'If application programs could talk directly to hardware, a buggy browser script could overwrite database storage disks or hog 100% of physical memory, crashing the entire machine. We need a mediator to secure and manage physical hardware.',
         ),
         LessonSection(
-          heading: 'User Space vs. Kernel Space',
-          body: 'To prevent applications from accidentally overwriting crucial system files, memory is strictly partitioned:\n\n1. **User Space**: The restricted dining room. Standard applications (like your browser, text editor, or shell terminal) run here. If a program crashes in User Space, only that application dies.\n2. **Kernel Space**: The kitchen. Reserved exclusively for the kernel, device drivers, and system-level operations. If an error occurs in Kernel Space, the entire machine crashes instantly. This crash is called a **Kernel Panic**.',
-          warning: 'A Kernel Panic is the Linux equivalent of the Windows Blue Screen of Death (BSOD). It usually indicates hardware failure or a buggy device driver.',
+          heading: '2. The Analogy: Restaurant Manager',
+          body: 'Think of a computer as a restaurant:\n'
+              '• Hardware (CPU, RAM, Disks) represents the chefs in the kitchen.\n'
+              '• Applications (browser, text editor) are customers in the dining room.\n\n'
+              'Customers cannot walk into the kitchen and cook food themselves. Instead, they give their orders to the Restaurant Manager (the Kernel). The manager registers the orders, allocates resources, and brings the food back. The customers never touch the hot stove directly.',
+        ),
+        LessonSection(
+          heading: '3. Technical Explanation',
+          body: 'To prevent user applications from causing system crashes, operating memory is divided into two spaces:\n\n'
+              '1. **User Space**: The restricted area where user applications (browsers, shells) run. They must make a **System Call** (request) to the Kernel to read files or write to memory.\n'
+              '2. **Kernel Space**: The privileged area where the Kernel, device drivers, and system extensions run with full hardware access.',
+          warning: 'If a program in User Space crashes, only that app dies. If an error occurs in Kernel Space (like a bad driver), the entire computer crashes instantly (Kernel Panic).',
+        ),
+        LessonSection(
+          heading: '4. Hands-on Command',
+          body: 'To print the current Linux Kernel version, architecture, and build date, use the `uname -a` command:',
+          codeSnippet: 'uname -a',
+        ),
+        LessonSection(
+          heading: '5. Internal Explanation',
+          body: 'When you run `uname`, the command makes a system call to the Kernel, requesting data from the internal structures. The Kernel retrieves this string from kernel memory and prints it to User Space output.',
+        ),
+        LessonSection(
+          heading: '6. Common Mistakes',
+          body: 'Assuming that User Space programs can access physical memory addresses directly. In modern Linux, all user addresses are virtualized by the Kernel\'s memory management unit.',
+        ),
+        LessonSection(
+          heading: '7. Exercise',
+          body: 'Explain what happens when your web browser crashes vs when a disk controller driver crashes. Which space was affected in each case?',
         ),
       ],
     ),
@@ -150,16 +203,32 @@ class LearningRepositoryImpl implements LearningRepository {
       id: 'less_01_1_3',
       moduleId: 'mod_01_1',
       title: 'GNU/Linux Collaboration',
-      concepts: ['GNU', 'FSF', 'GPL'],
+      concepts: ['GNU Utilities', 'Open Source', 'GPL'],
       xpReward: 15,
       sections: [
         LessonSection(
-          heading: 'The Car Analogy',
-          body: 'A functioning car needs an engine, but it also needs wheels, a chassis, steering, and seats. \n\nIn 1983, Richard Stallman started the GNU Project to build a completely free, Unix-like operating system. By 1991, they had built almost all the chassis and cabin components (compilers, shell prompts, file editors), but their engine (the kernel) was unfinished.\n\nIn 1991, Linus Torvalds created the Linux kernel (the engine) but had no chassis. By placing the Linux engine inside the GNU chassis, the world got a fully working car. That is why the operating system is technically called **GNU/Linux**.',
+          heading: '1. The Problem',
+          body: 'Having an operating system kernel is useless if you don\'t have a shell terminal to type commands, a compiler to build code, or file editor tools to modify settings. We need user utilities to make the kernel functional.',
         ),
         LessonSection(
-          heading: 'The GPL License',
-          body: 'GNU software is distributed under the GPL (General Public License). This license guarantees the "Four Freedoms":\n1. The freedom to run the program for any purpose.\n2. The freedom to study how it works and modify it.\n3. The freedom to redistribute copies.\n4. The freedom to distribute copies of modified versions.',
+          heading: '2. The Analogy: The Engine and the Chassis',
+          body: 'A working car needs both an engine and a chassis (wheels, body, steering wheel, seats).\n\n'
+              '• Linus Torvalds built the engine (the Linux Kernel) but had no car chassis.\n'
+              '• Richard Stallman and the GNU project had built the chassis (shell prompts, compiler tools) but their engine (Hurd kernel) was unfinished.\n\n'
+              'By putting the Linux engine inside the GNU chassis, they created a complete car (GNU/Linux).',
+        ),
+        LessonSection(
+          heading: '3. Technical Explanation',
+          body: 'What we commonly call "Linux" is actually the combination of the Linux Kernel and the GNU software suite. The GNU General Public License (GPL) guarantees that the code remains free and open source. If someone modifies GPL code and distributes it, they *must* release their modifications to the public.',
+        ),
+        LessonSection(
+          heading: '4. Hands-on Command',
+          body: 'To see the license and version of your command shell utility, you can run:',
+          codeSnippet: 'bash --version',
+        ),
+        LessonSection(
+          heading: '5. Common Mistakes',
+          body: 'Believing that Linux is owned by a single commercial entity. Linux is developed collaboratively by thousands of developers funded by the Linux Foundation and major tech firms.',
         ),
       ],
     ),
@@ -171,9 +240,26 @@ class LearningRepositoryImpl implements LearningRepository {
       xpReward: 15,
       sections: [
         LessonSection(
-          heading: 'The Race Car Analogy',
-          body: 'Ubuntu Desktop is like a standard consumer car. It has air conditioning, leather seats, a dashboard screen, and heavy soundproofing. This is equivalent to the **GUI (Graphical User Interface)**—folders, icons, window taskbars, and mouse pointer menus.\n\nUbuntu Server is like a professional drag-race car. The passenger seats, radio, and interior panels are stripped away to minimize weight. This is the **CLI (Command Line Interface)**—no graphical windows, no mouse support. You interact with it entirely by typing commands into a black terminal window.',
-          tip: 'Ubuntu Server uses significantly less RAM and CPU because it doesn\'t run desktop managers. This makes it faster and leaves more computing resources for your databases and applications.',
+          heading: '1. The Problem',
+          body: 'Running graphical desktop interfaces (windows, animations, mouse interactions) consumes hundreds of megabytes of RAM and CPU cycles. In server hosting, hardware must be optimized to run apps and databases, not display graphical window frames.',
+        ),
+        LessonSection(
+          heading: '2. The Analogy: Passenger Car vs Drag-Race Car',
+          body: '• Ubuntu Desktop is like a consumer passenger car with air conditioning, leather seats, and screens (Graphical User Interface - GUI). It\'s comfortable but heavy.\n'
+              '• Ubuntu Server is like a professional drag-race car. The passenger seats and dashboards are completely stripped out to minimize weight. You interact with it entirely by typing commands (Command Line Interface - CLI). It has no mouse pointer or window icons.',
+        ),
+        LessonSection(
+          heading: '3. Technical Explanation',
+          body: 'Ubuntu Desktop runs windowing systems like Xorg or Wayland along with GNOME desktop environments, consuming up to 1GB of idle RAM. Ubuntu Server boots directly into a command shell (tty), using less than 150MB of RAM at idle. It runs the exact same Linux kernel but strips out graphical display layers.',
+        ),
+        LessonSection(
+          heading: '4. Hands-on Command',
+          body: 'To see how much memory (RAM) is currently free and used on your machine in a human-readable format, run:',
+          codeSnippet: 'free -h',
+        ),
+        LessonSection(
+          heading: '5. Internal Explanation',
+          body: 'The `free` command calls a system query requesting memory usage stats from `/proc/meminfo`. Running this on Server will show much lower usage compared to Desktop.',
         ),
       ],
     ),
@@ -181,43 +267,98 @@ class LearningRepositoryImpl implements LearningRepository {
       id: 'less_01_2_2',
       moduleId: 'mod_01_2',
       title: 'Why Linux Dominates Servers',
-      concepts: ['Server', 'Hosting', 'Cloud'],
+      concepts: ['Licensing', 'Stability', 'Cloud Infrastructure'],
       xpReward: 15,
       sections: [
         LessonSection(
-          heading: 'The Windows vs. Linux Cost Comparison',
-          body: 'Imagine you want to start a web hosting company that scales up to 1,000 servers in the cloud:\n\n• **Windows Server**: Requires buying individual commercial licenses from Microsoft for every single server machine. At hundreds of dollars per license, your operating cost jumps by hundreds of thousands of dollars.\n• **Ubuntu Server**: Totally free. Scaling to 1,000 or 10,000 servers costs \$0 in operating system license fees.\n\nCombined with extreme stability (Linux servers can run for years without reboots) and modular security permissions, Linux has become the backbone of modern cloud providers like AWS, Google Cloud, and Azure.',
+          heading: '1. The Problem',
+          body: 'If scaling your application to 1,000 servers in AWS required paying a \$500 license fee to Microsoft or Apple for every virtual machine, scaling costs would kill startups. We need a secure, stable, and free system.',
+        ),
+        LessonSection(
+          heading: '2. The Analogy: Licensing Tolls vs Open Highway',
+          body: 'Using commercial operating systems on cloud instances is like driving on a highway with expensive toll booths every mile. Using Ubuntu Server is like driving on an open public highway with no tolls. You scale as wide as you want, paying only for the gas (cloud hardware compute charges), not the road access license.',
+        ),
+        LessonSection(
+          heading: '3. Technical Explanation',
+          body: 'Ubuntu Server is open source and licensed under GPL, meaning license costs are zero. Additionally, Linux supports modular services: you can update software configs, install packages, and scale disks without needing a system reboot. Most Windows servers require reboots after routine updates, causing downtime.',
         ),
       ],
     ),
 
-    // ==========================================
+    // ==========================================================
     // LEVEL 2: TERMINAL FUNDAMENTALS
-    // ==========================================
+    // ==========================================================
     Lesson(
       id: 'less_02_1_1',
       moduleId: 'mod_02_1',
-      title: 'Opening the Terminal',
-      concepts: ['Terminal', 'Shell', 'Command Line'],
+      title: 'Opening the Terminal & Prompt Deconstruction',
+      concepts: ['Terminal Prompt', 'Tilde ~', 'Privilege Levels'],
       xpReward: 15,
       sections: [
         LessonSection(
-          heading: 'Deconstructing the Prompt',
-          body: 'When you open a terminal in Ubuntu, you see a command prompt waiting for your input:\n\n`student@ubuntu:~\$ `\n\nLet\'s break this down piece by piece:\n\n1. **`student`**: The username of the account you are logged into.\n2. **`@`**: Indicates "at".\n3. **`ubuntu`**: The hostname (the computer\'s network name).\n4. **`:`**: Separator between the host and your location.\n5. **`~`**: Represents your current directory. A tilde `~` is a shortcut representing your **Home Directory** (like `C:\\Users\\username` in Windows).\n6. **`\$`**: The privilege indicator. A `\$` means you are a standard user. If this symbol changes to a hash `#`, it means you are the root administrator (super-user).',
+          heading: '1. The Problem',
+          body: 'When you open a terminal, you see a cryptic line like `student@ubuntu:~\$ `. If you don\'t understand this prompt, you won\'t know who you are, what computer you are on, or whether you have admin rights.',
+        ),
+        LessonSection(
+          heading: '2. The Analogy: ID Badges',
+          body: 'Think of the prompt as an automated badge ID display above your desk. It shows your name, what department office you are in, and whether your card is a Standard Key Card (`\$`) or a Master Key Card (`#`).',
+        ),
+        LessonSection(
+          heading: '3. Technical Explanation',
+          body: 'Let\'s break down the prompt step-by-step:\n\n'
+              '• **`student`**: The current user account username.\n'
+              '• **`@`**: Indicates location ("at").\n'
+              '• **`ubuntu`**: The network host name of this machine.\n'
+              '• **`:`**: A separator character.\n'
+              '• **`~`**: Represents your current directory. The tilde `~` specifically represents your **Home Directory** (`/home/student`).\n'
+              '• **`\$`**: The standard user privilege indicator. If you log in as root (administrator), this changes to `#`.',
+        ),
+        LessonSection(
+          heading: '4. Hands-on Command',
+          body: 'To verify exactly who you are logged in as, type the following command and hit Enter:',
+          codeSnippet: 'whoami',
+        ),
+        LessonSection(
+          heading: '5. Internal Explanation',
+          body: 'The `whoami` program queries the active process uid (User ID) from the kernel and maps it to the username stored in `/etc/passwd`. It prints this name to standard output.',
+        ),
+        LessonSection(
+          heading: '6. Common Mistakes',
+          body: 'Running commands as root (indicated by `#` prompt) unnecessarily. Standard actions should be run with `\$` to prevent accidental deletion of system configuration files.',
         ),
       ],
     ),
     Lesson(
       id: 'less_02_1_2',
       moduleId: 'mod_02_1',
-      title: 'Command Structure',
-      concepts: ['Command Syntax', 'Arguments', 'Flags'],
+      title: 'Command Structure: Verbs, Adverbs, Nouns',
+      concepts: ['Command Syntax', 'Flags', 'Arguments'],
       xpReward: 20,
       sections: [
         LessonSection(
-          heading: 'The English Sentence Comparison',
-          body: 'You can think of a Linux command as a grammatical sentence following a structured pattern:\n\n`Verb (Command) ➔ Adverb (Flags/Options) ➔ Noun (Arguments)`\n\n- **Command (Verb)**: The action program you want to execute (e.g., `ls` which lists files).\n- **Flags/Options (Adverb)**: Modifies how the action is performed. Typically prefixed by a hyphen `-` (e.g. `-l` for detailed list, or `--all`).\n- **Arguments (Noun)**: The target or file path you want the command to act upon (e.g. `/var/log`).',
-          codeSnippet: 'ls -la /var/log',
+          heading: '1. The Problem',
+          body: 'Typing commands blindly without understanding flags or arguments leads to syntax errors, command failures, or unintended file changes. We need a general syntax pattern.',
+        ),
+        LessonSection(
+          heading: '2. The Analogy: Grammatical Sentences',
+          body: 'Linux commands follow a simple sentence structure:\n\n'
+              '`Verb (Command) ➔ Adverb (Flags/Options) ➔ Noun (Arguments)`\n\n'
+              '• **Command (Verb)**: The action program you want to run (e.g. `ls`).\n'
+              '• **Flags (Adverb)**: Modifies how the command executes. Usually prefixed by a single hyphen `-` or double hyphens `--` (e.g. `-l` for list details, `-a` for all).\n'
+              '• **Arguments (Noun)**: The target file or path you want to affect (e.g. `/var/log`).',
+        ),
+        LessonSection(
+          heading: '3. Technical Explanation',
+          body: 'Linux commands are parsed by the shell into arrays of strings. The first string is the binary path to execute, and the remaining strings are passed to the program as command arguments. Options (flags) alter code pathways inside the binary.',
+        ),
+        LessonSection(
+          heading: '4. Hands-on Command',
+          body: 'List all files (including hidden ones) in detail inside the `/var` directory:',
+          codeSnippet: 'ls -la /var',
+        ),
+        LessonSection(
+          heading: '5. Common Mistakes',
+          body: 'Missing spaces between the command, flags, and arguments. E.g. `ls-la` will fail. The shell reads spaces as argument separators.',
         ),
       ],
     ),
@@ -229,40 +370,53 @@ class LearningRepositoryImpl implements LearningRepository {
       xpReward: 25,
       sections: [
         LessonSection(
-          heading: 'The Windows File Explorer Comparison',
-          body: 'In a graphical File Explorer, you navigate folders visually by clicking. In the terminal, you do this using three essential navigation commands:\n\n1. **`pwd` (Print Working Directory)**: Tells you where your cursor is currently standing in the filesystem tree.\n2. **`ls` (List)**: Opens the folder and lists all files inside. \n3. **`cd` (Change Directory)**: Moves your cursor into another folder, equivalent to double-clicking a directory icon.',
+          heading: '1. The Problem',
+          body: 'In the CLI, there is no visual window or desktop showing where you are. If you don\'t know how to move between folders or list their contents, you are effectively blind in your own operating system.',
         ),
         LessonSection(
-          heading: 'Print Working Directory: pwd',
-          body: 'Run `pwd` to print the absolute path of your current folder. It will output a path starting from the root directory `/`.',
-          codeSnippet: 'pwd',
+          heading: '2. The Analogy: File Cabinets',
+          body: 'Imagine your system as a massive filing cabinet:\n'
+              '• `pwd` is looking at the folder label in your hand to see your current drawer location.\n'
+              '• `ls` is looking inside the drawer to see the file folders.\n'
+              '• `cd` is closing the drawer and stepping over to open a different drawer.',
         ),
         LessonSection(
-          heading: 'List Directory: ls',
-          body: 'By default, `ls` lists only visible files in a flat row. Add options for detail:\n- `ls -l`: Detailed long list (shows permissions, size, and date modified).\n- `ls -a`: Lists all files, including hidden files (files starting with a dot, e.g. `.bash_history`).\n- Combined: `ls -la` (shows a detailed list of all files).',
-          codeSnippet: 'ls -la',
+          heading: '3. Technical Explanation',
+          body: 'The shell maintains an environment variable called `PWD` (Present Working Directory). Every file operation is relative to this folder path unless an absolute path starting with `/` is specified.',
         ),
         LessonSection(
-          heading: 'Change Directory: cd',
-          body: 'Navigate by specifying a path. Run `cd` with no arguments, or `cd ~` to return back to your personal home folder instantly.',
-          codeSnippet: 'cd /var/log',
+          heading: '4. Hands-on Command',
+          body: 'To view your current folder path, list its files, and switch to the system log folder, run these commands in sequence:',
+          codeSnippet: 'pwd\nls -l\ncd /var/log',
+        ),
+        LessonSection(
+          heading: '5. Internal Explanation',
+          body: 'The `cd` command is a shell built-in function, not an external binary. It modifies the current shell process\'s working directory state in memory.',
         ),
       ],
     ),
 
-    // ==========================================
+    // ==========================================================
     // LEVEL 3: LINUX FILESYSTEM
-    // ==========================================
+    // ==========================================================
     Lesson(
       id: 'less_03_1_1',
       moduleId: 'mod_03_1',
-      title: 'Filesystem Hierarchy',
-      concepts: ['Root /', 'FHS', 'Directory Tree'],
+      title: 'The Unified Filesystem Tree',
+      concepts: ['Root /', 'Mounting', 'FHS Standard'],
       xpReward: 15,
       sections: [
         LessonSection(
-          heading: 'The Unified Tree vs. Drive Letters',
-          body: 'In Windows, each hard drive or flash drive gets its own letter, creating separate trees like `C:\\` and `D:\\`. \n\nIn Linux, there are **no drive letters**. The entire system is structured as one single, massive tree. The trunk of the tree starts at the root directory, represented by a single forward slash (`/`). \n\nWhen you connect a second hard drive or USB disk, it is "mounted" (attached) as a folder inside this single tree (e.g. `/media/usb`).',
+          heading: '1. The Problem',
+          body: 'In Windows, adding a hard drive creates a separate tree (`D:\\`). In Linux, there are no drive letters. How do you find files on a second disk if there is no D: drive?',
+        ),
+        LessonSection(
+          heading: '2. The Analogy: Tree Branches',
+          body: 'In Linux, the filesystem is a single tree. The root is the trunk (`/`). If you attach a second hard drive, you don\'t get a second tree. Instead, you mount it, which is like tying a new branch onto the tree trunk. The new hard drive becomes accessible as a folder (e.g. `/mnt/backup`).',
+        ),
+        LessonSection(
+          heading: '3. Technical Explanation',
+          body: 'The Filesystem Hierarchy Standard (FHS) specifies that all files and folders are accessible under the root `/`. Additional storage devices are mounted at specific directory mount points using the kernel\'s Virtual File System (VFS) layer.',
         ),
       ],
     ),
@@ -274,32 +428,49 @@ class LearningRepositoryImpl implements LearningRepository {
       xpReward: 25,
       sections: [
         LessonSection(
-          heading: 'The Office Building Analogy',
-          body: 'Think of the Linux directory tree as a structured office building:\n\n• **`/home` (The Bedrooms/Offices)**: Personal spaces for standard users. Standard accounts have read/write access to their own workspace (e.g., `/home/student`), but cannot enter another user\'s private workspace.\n• **`/etc` (The Registry/Control Room)**: Contains flat text configuration files for the operating system and services. If you need to edit the SSH setup, configure Nginx, or adjust system hosts, the files will reside here.\n• **`/bin` and `/sbin` (The Toolbox)**: `/bin` holds basic system binary executables used by everyone (like `ls`, `cat`, and `cd`). `/sbin` holds system-administration binaries meant for the system administrator (super-user).',
-          tip: 'Almost all configurations inside /etc require administrator privileges to edit. You must prefix your editing commands with `sudo` (SuperUser Do).',
+          heading: '1. The Problem',
+          body: 'If you install a web server, where are its executable binaries? Where do its configurations go? Putting files randomly makes a server unmanageable. Linux has a strict standard location for every file.',
+        ),
+        LessonSection(
+          heading: '2. The Analogy: Office Compartments',
+          body: '• `/etc` is the control panel. All service configuration switches reside here in plain text.\n'
+              '• `/bin` is the communal toolbox. Holds standard tools (`ls`, `cat`) used by all employees.\n'
+              '• `/home` represents individual offices. Each standard employee has a private office desk drawer.',
+        ),
+        LessonSection(
+          heading: '3. Technical Explanation',
+          body: '• `/etc`: System configuration files (configs for Nginx, SSH, network).\n'
+              '• `/bin` & `/sbin`: Command binary executables. `/sbin` holds admin binaries.\n'
+              '• `/home`: Standard users\' private home folders.\n'
+              '• `/var`: Variable data directories (logs, databases, mail spools).',
+          tip: 'Files under /etc, /bin, and /var are protected. To edit them, you must prefix commands with `sudo` to run as administrator.',
         ),
       ],
     ),
 
-    // ==========================================
+    // ==========================================================
     // LEVEL 4: FILES & DIRECTORIES
-    // ==========================================
+    // ==========================================================
     Lesson(
       id: 'less_04_1_1',
       moduleId: 'mod_04_1',
       title: 'Creating Files & Folders: touch, mkdir',
-      concepts: ['touch', 'mkdir'],
+      concepts: ['touch', 'mkdir', 'Paths'],
       xpReward: 20,
       sections: [
         LessonSection(
-          heading: 'Creating Empty Files: touch',
-          body: 'The `touch` command creates a new empty file at your current location. If the file already exists, `touch` updates its "last modified" timestamp to the current time without altering its contents.',
-          codeSnippet: 'touch index.html',
+          heading: '1. The Problem',
+          body: 'Creating files or folders one-by-one using graphical menus takes too long. We need to create complex folder directory nests instantly.',
         ),
         LessonSection(
-          heading: 'Creating Folders: mkdir',
-          body: 'The `mkdir` (Make Directory) command creates folders. If you want to build nested folders (e.g., a folder `css` inside a folder `assets` inside a folder `project`), add the `-p` parent flag. Without it, the command will fail if the parent folder does not exist.',
-          codeSnippet: 'mkdir -p project/assets/css',
+          heading: '2. The Analogy: Blueprint Drawing',
+          body: '`touch` is tapping a blank sheet of paper to create it. `mkdir` is building empty storage drawers. Adding the parent flag `-p` is building nesting boxes (a box inside a box inside a box) in one action.',
+        ),
+        LessonSection(
+          heading: '3. Technical Explanation',
+          body: '• `touch filename`: Creates an empty file or updates access/modified timestamps if it exists.\n'
+              '• `mkdir path`: Creates a directory. The `-p` option creates parent directories recursively if they don\'t exist.',
+          codeSnippet: 'mkdir -p project/assets/css\ntouch project/assets/css/style.css',
         ),
       ],
     ),
@@ -311,19 +482,21 @@ class LearningRepositoryImpl implements LearningRepository {
       xpReward: 25,
       sections: [
         LessonSection(
-          heading: 'Copying (Xeroxing): cp',
-          body: 'Use `cp [source] [destination]` to copy files. To copy a folder and all files inside it, add the recursive `-r` flag. Without `-r`, copying directories will fail.',
-          codeSnippet: 'cp -r project project_backup',
+          heading: '1. The Problem',
+          body: 'Moving, duplicating, or deleting directories requires knowing recursive options. Additionally, there is no Trash bin in CLI, so deletion errors are catastrophic.',
         ),
         LessonSection(
-          heading: 'Moving & Renaming: mv',
-          body: 'The `mv` command moves a file to a new path. Since moving a file to the same folder with a different name effectively renames it, `mv` is used for renaming files too.',
-          codeSnippet: 'mv style.css assets/css/main.css',
+          heading: '2. The Analogy: Xerox vs Move vs Shredder',
+          body: '• `cp` is xeroxing a sheet of paper. To copy a whole box, you must copy recursively (`cp -r`).\n'
+              '• `mv` is picking up a folder and putting it somewhere else. You can rename files with it too.\n'
+              '• `rm` is the industrial shredder. Once pushed, the paper is destroyed forever.',
+          warning: 'Never run `rm -rf /` as root. It recursively shreds the entire filesystem.',
         ),
         LessonSection(
-          heading: 'The Shredder: rm',
-          body: 'The `rm` (Remove) command deletes files. To delete directories, add the recursive `-r` flag. \n\n**CRITICAL WARNING**: Linux has no graphical Recycle Bin or Trash can. Once you hit enter on `rm`, the sectors on the disk are overwritten. There is no undelete or restore option.',
-          warning: 'Never run `rm -rf /`. The `-f` flag overrides safety prompts. Running this as root will completely wipe the server\'s operating system files without confirmation.',
+          heading: '3. Technical Explanation',
+          body: '• `cp -r source dest`: Recursively copies files.\n'
+              '• `mv source dest`: Renames or relocates files.\n'
+              '• `rm file`: Deletes standard files. `rm -r directory` deletes folders recursively.',
         ),
       ],
     ),
@@ -335,40 +508,58 @@ class LearningRepositoryImpl implements LearningRepository {
       xpReward: 25,
       sections: [
         LessonSection(
-          heading: 'Dumping Content: cat',
-          body: 'The `cat` (concatenate) command dumps the entire content of a file into the terminal display. This is useful for short config files, but makes it hard to read long logs.',
-          codeSnippet: 'cat /etc/hostname',
+          heading: '1. The Problem',
+          body: 'Reading a log file that is 100MB using standard console commands can overload your screen and take several minutes. We need to view files selectively.',
         ),
         LessonSection(
-          heading: 'Scrollable Reading: less',
-          body: 'For large files, use `less`. It loads files page-by-page. Navigating is easy: use arrow keys, PageUp/PageDown, and type `q` to exit.',
-          codeSnippet: 'less /var/log/syslog',
+          heading: '2. The Analogy: Reading a Book',
+          body: '• `cat` is dumping all book pages onto the floor. Good for 1 page, bad for 100.\n'
+              '• `less` is opening the book on a desk, paging through it, and closing it when done (`q`).\n'
+              '• `head` reads the first page. `tail` reads the last page. `tail -f` is watching the printer print lines in real-time.',
         ),
         LessonSection(
-          heading: 'Reading the Ends: head and tail',
-          body: '`head` reads the first 10 lines, and `tail` reads the final 10 lines. \n\nWhen diagnosing active errors in web servers (like Nginx), run `tail -f` (follow). This keeps the file open and streams new log lines to your screen as they occur.',
-          codeSnippet: 'tail -f /var/log/nginx/error.log',
+          heading: '3. Technical Explanation',
+          body: '• `cat file`: Dumps full text to stdout.\n'
+              '• `less file`: Scrollable terminal interface.\n'
+              '• `head -n 5 file`: Prints first 5 lines.\n'
+              '• `tail -f file`: Keeps file descriptor open, streaming new lines (crucial for debugging web logs).',
+          codeSnippet: 'tail -n 15 /var/log/syslog',
         ),
       ],
     ),
 
-    // ==========================================
+    // ==========================================================
     // LEVEL 5: PERMISSIONS
-    // ==========================================
+    // ==========================================================
     Lesson(
       id: 'less_05_1_1',
       moduleId: 'mod_05_1',
-      title: 'Understanding rwx Flags',
-      concepts: ['Permissions', 'rwx', 'User Group Others'],
+      title: 'rwx Permission Flags',
+      concepts: ['User Group Others', 'rwx Flags', 'ls -l'],
       xpReward: 20,
       sections: [
         LessonSection(
-          heading: 'The Security Badge Analogy',
-          body: 'Imagine an office building with security access clearance cards. Access control is divided into three groups:\n\n1. **User (u)**: The owner/author of the document.\n2. **Group (g)**: Users in the assigned team department.\n3. **Others (o)**: Everyone else in the company.\n\nFor each scope, you can grant or deny three permission flags:\n- **r (read)**: View file text / list directory contents.\n- **w (write)**: Edit file content / add, rename, or delete files in directories.\n- **x (execute)**: Run the file (scripts/binaries) / enter a directory using `cd`.',
+          heading: '1. The Problem',
+          body: 'If all users could write to any file, any user could read another user\'s private code or delete system configurations. We need strict access categories.',
         ),
         LessonSection(
-          heading: 'Reading Permission Lines',
-          body: 'When you run `ls -l`, permissions display as a 10-character string (e.g. `-rwxr-xr-x`):\n\n• Character 1: File type (`-` for standard file, `d` for directory).\n• Characters 2-4: Owner permissions (`rwx`).\n• Characters 5-7: Group permissions (`r-x`).\n• Characters 8-10: Others permissions (`r-x`).',
+          heading: '2. The Analogy: Building Security Badges',
+          body: 'Permissions map to three scopes:\n'
+              '• **User (u)**: The file creator.\n'
+              '• **Group (g)**: The designated team department.\n'
+              '• **Others (o)**: Everyone else in the company.\n\n'
+              'The badge permissions are:\n'
+              '• **Read (r)**: Look inside a file or see folder contents.\n'
+              '• **Write (w)**: Edit the file or delete files in the folder.\n'
+              '• **Execute (x)**: Run a script file or `cd` into a folder.',
+        ),
+        LessonSection(
+          heading: '3. Technical Explanation',
+          body: 'Run `ls -l` to see permissions (e.g. `-rwxr-xr-x`):\n'
+              '• Char 1: File type (`-` standard file, `d` directory).\n'
+              '• Chars 2-4: Owner permissions (`rwx`).\n'
+              '• Chars 5-7: Group permissions (`r-x`).\n'
+              '• Chars 8-10: Others permissions (`r-x`).',
         ),
       ],
     ),
@@ -376,13 +567,20 @@ class LearningRepositoryImpl implements LearningRepository {
       id: 'less_05_1_2',
       moduleId: 'mod_05_1',
       title: 'Changing Permissions: chmod',
-      concepts: ['chmod', 'Symbolic Permissions'],
+      concepts: ['chmod', 'Symbolic mode'],
       xpReward: 20,
       sections: [
         LessonSection(
-          heading: 'Symbolic Mode (Letters)',
-          body: 'The `chmod` (Change Mode) command updates file access. In symbolic mode, you combine scope letters (u, g, o, or a for all), arithmetic operators (+ to add, - to remove, = to set), and flags (r, w, x):\n\n• `chmod u+x script.sh` (Add execute permission for the file owner)\n• `chmod g-w config.json` (Remove write permission from the group)\n• `chmod o=r index.html` (Set others\' permission to exactly read-only)',
-          codeSnippet: 'chmod u+x script.sh',
+          heading: '1. The Problem',
+          body: 'When you write a custom shell script file, Linux marks it as non-executable by default for security. You must change permissions to run it.',
+        ),
+        LessonSection(
+          heading: '2. The Analogy: Updating Access Cards',
+          body: '`chmod` stands for "Change Mode". Symbolic chmod maps combinations:\n'
+              '• `u+x` (Add execute permission to the user owner)\n'
+              '• `g-w` (Remove write permission from the group)\n'
+              '• `o=r` (Set others\' permission to exactly read-only)',
+          codeSnippet: 'chmod u+x run_script.sh',
         ),
       ],
     ),
@@ -390,12 +588,28 @@ class LearningRepositoryImpl implements LearningRepository {
       id: 'less_05_1_3',
       moduleId: 'mod_05_1',
       title: 'Numeric Permissions: 755, 644',
-      concepts: ['Octal permissions', 'Numeric calculations'],
+      concepts: ['Octal math', 'Chmod values'],
       xpReward: 25,
       sections: [
         LessonSection(
-          heading: 'The Binary Octal Calculation',
-          body: 'Permissions are most commonly written as three numbers (e.g. `755`). Each number represents a scope: User, Group, and Others.\n\nThe number is calculated by adding the values of the permissions granted:\n\n- **4**: Read (r)\n- **2**: Write (w)\n- **1**: Execute (x)\n- **0**: No permission (-)\n\nLet\'s calculate common sets:\n- **`7`** = 4 + 2 + 1 (read + write + execute ➔ `rwx`)\n- **`6`** = 4 + 2 + 0 (read + write ➔ `rw-`)\n- **`5`** = 4 + 0 + 1 (read + execute ➔ `r-x`)\n- **`4`** = 4 + 0 + 0 (read only ➔ `r--`)\n\nTherefore, running `chmod 755 setup.sh` sets owner to `rwx` (7), group to `r-x` (5), and others to `r-x` (5). \n\nSimilarly, `chmod 644 index.html` sets owner to `rw-` (6), group to `r--` (4), and others to `r--` (4).',
+          heading: '1. The Problem',
+          body: 'Symbolic permissions are slow to type. We need a rapid shorthand to set permissions for all scopes simultaneously.',
+        ),
+        LessonSection(
+          heading: '2. The Analogy & Math Calculation',
+          body: 'Permissions map to binary bits (sums calculated per scope):\n'
+              '• **4**: Read (r)\n'
+              '• **2**: Write (w)\n'
+              '• **1**: Execute (x)\n'
+              '• **0**: No permission (-)\n\n'
+              'Sums:\n'
+              '• `7` = 4+2+1 = `rwx`\n'
+              '• `6` = 4+2+0 = `rw-`\n'
+              '• `5` = 4+0+1 = `r-x`\n'
+              '• `4` = 4+0+0 = `r--`\n\n'
+              'Shorthands:\n'
+              '• `chmod 755 script.sh` ➔ Owner: `rwx` (7), Group: `r-x` (5), Others: `r-x` (5).\n'
+              '• `chmod 644 file.txt` ➔ Owner: `rw-` (6), Group: `r--` (4), Others: `r--` (4).',
           codeSnippet: 'chmod 755 setup.sh',
         ),
       ],
@@ -407,80 +621,70 @@ class LearningRepositoryImpl implements LearningRepository {
     Question(
       id: 'q_01',
       lessonId: 'less_01_1_1',
-      concept: 'Linux OS',
+      concept: 'Boot Process',
       type: QuestionType.multipleChoice,
-      questionText: 'Who released the first version of the Linux kernel in 1991?',
-      options: ['Richard Stallman', 'Linus Torvalds', 'Steve Jobs', 'Bill Gates'],
-      correctAnswers: ['Linus Torvalds'],
-      hint: 'The creator has the first name "Linus".',
-      explanation: 'Linus Torvalds released the first Linux kernel in 1991 as a personal hobby project.',
+      questionText: 'Which program loads the Linux kernel from disk into RAM?',
+      options: ['UEFI', 'GRUB', 'systemd', 'Bash'],
+      correctAnswers: ['GRUB'],
+      hint: 'It is the bootloader, Phase 2 in the boot process.',
+      explanation: 'GRUB stands for Grand Unified Bootloader; its main task is to locate the kernel and copy it to RAM.',
     ),
     Question(
       id: 'q_02',
-      lessonId: 'less_01_1_1',
-      concept: 'Distributions',
+      lessonId: 'less_01_1_2',
+      concept: 'Kernel Space',
       type: QuestionType.trueFalse,
-      questionText: 'Ubuntu is a Linux distribution based on Debian.',
+      questionText: 'A crash in User Space will trigger a system-wide Kernel Panic.',
       options: ['True', 'False'],
-      correctAnswers: ['True'],
-      hint: 'Debian is one of the oldest and most stable Linux distros from which Ubuntu is derived.',
-      explanation: 'True! Ubuntu is built on top of the Debian software foundation and packages.',
+      correctAnswers: ['False'],
+      hint: 'User Space is restricted; crashes are contained.',
+      explanation: 'False! User Space crashes (like a browser crash) do not impact Kernel Space. Kernel Panics only occur if Kernel Space code fails.',
     ),
     Question(
       id: 'q_03',
-      lessonId: 'less_01_1_2',
-      concept: 'Kernel',
+      lessonId: 'less_01_1_3',
+      concept: 'GNU Utilities',
       type: QuestionType.multipleChoice,
-      questionText: 'What is the primary role of the operating system kernel?',
-      options: [
-        'To display the graphical desktop environment',
-        'To connect the hardware components with running software applications',
-        'To run web applications like Nginx or Docker',
-        'To browse the internet'
-      ],
-      correctAnswers: ['To connect the hardware components with running software applications'],
-      hint: 'The kernel is the bridge between hardware and software.',
-      explanation: 'The kernel manages hardware resources (CPU, RAM, disk space) and exposes system calls for software applications to access them.',
+      questionText: 'What represents the engine of the GNU/Linux OS?',
+      options: ['GNU shell tools', 'GNU compiler', 'The Linux Kernel', 'The window display manager'],
+      correctAnswers: ['The Linux Kernel'],
+      hint: 'Linus Torvalds wrote the engine; GNU wrote the car chassis.',
+      explanation: 'The kernel is the core engine managing memory and CPU; GNU utilities provide the operational interface.',
     ),
 
     // --- LEVEL 2 QUESTIONS ---
     Question(
       id: 'q_04',
       lessonId: 'less_02_1_1',
-      concept: 'Terminal',
+      concept: 'Terminal Prompt',
       type: QuestionType.multipleChoice,
-      questionText: 'What does the tilde (~) symbol represent in the terminal command prompt?',
-      options: [
-        'The root directory of the whole system',
-        'The current user\'s home directory',
-        'The temporary system directory',
-        'An error code indicator'
-      ],
-      correctAnswers: ['The current user\'s home directory'],
-      hint: 'It is a shortcut to `/home/username`.',
-      explanation: 'The tilde (~) character stands for the home directory of the currently logged-in user.',
+      questionText: 'What does a hash (#) at the end of the prompt indicate?',
+      options: ['A temporary directory', 'Standard user permissions', 'Root administrator permissions', 'A network connection error'],
+      correctAnswers: ['Root administrator permissions'],
+      hint: 'Standard user is indicated by \$, administrator is #.',
+      explanation: 'A # represents a privileged superuser (root) shell.',
     ),
     Question(
       id: 'q_05',
       lessonId: 'less_02_1_2',
       concept: 'Flags',
       type: QuestionType.multipleChoice,
-      questionText: 'In the command `ls -la /var/log`, which part represents the flag/option?',
-      options: ['ls', '-la', '/var/log', 'none of the above'],
+      questionText: 'In the command `ls -la /var`, which part represents the flag options?',
+      options: ['ls', '-la', '/var', 'none'],
       correctAnswers: ['-la'],
-      hint: 'Flags are prefixed by a hyphen.',
-      explanation: '`-la` represents the flags (specifically combines list mode `-l` and all files `-a`).',
+      hint: 'Options are prefixed by hyphens.',
+      explanation: '`-la` represents the options altering the output format of directory listings.',
     ),
     Question(
       id: 'q_06',
       lessonId: 'less_02_1_3',
       concept: 'pwd',
       type: QuestionType.multipleChoice,
-      questionText: 'Which command stands for "Print Working Directory"?',
+      questionText: 'Which command prints the working directory?',
       options: ['cd', 'ls', 'pwd', 'whoami'],
       correctAnswers: ['pwd'],
-      hint: 'It outputs the full path of the folder you are currently inside.',
-      explanation: '`pwd` stands for Print Working Directory and prints your exact location in the filesystem tree.',
+      hint: 'Print Working Directory.',
+      explanation: '`pwd` outputs the absolute directory path of your shell workspace.',
     ),
 
     // --- LEVEL 3 QUESTIONS ---
@@ -489,22 +693,22 @@ class LearningRepositoryImpl implements LearningRepository {
       lessonId: 'less_03_1_1',
       concept: 'Root /',
       type: QuestionType.multipleChoice,
-      questionText: 'Which symbol represents the unified root directory in a Linux filesystem?',
-      options: ['\\', '/', '~', '#'],
+      questionText: 'What represents the absolute root of a Linux filesystem?',
+      options: ['\\', '/', '~', 'C:'],
       correctAnswers: ['/'],
-      hint: 'It is a single forward slash.',
-      explanation: 'In Linux, everything is structured under the root directory `/`. Drive letters like `C:` are not used.',
+      hint: 'Everything starts here.',
+      explanation: 'A forward slash (/) is the root directory in the FHS unified filesystem.',
     ),
     Question(
       id: 'q_08',
       lessonId: 'less_03_1_2',
       concept: '/etc',
       type: QuestionType.multipleChoice,
-      questionText: 'Which directory is primarily used to store system-wide configuration files?',
+      questionText: 'Where are configuration files for services like Nginx or SSH stored?',
       options: ['/bin', '/home', '/etc', '/var'],
       correctAnswers: ['/etc'],
-      hint: 'It holds flat-text configurations for services like SSH and network settings.',
-      explanation: 'The `/etc` folder contains configuration files for the system.',
+      hint: 'The configuration control panel.',
+      explanation: '`/etc` holds configuration settings for the OS and installed programs.',
     ),
 
     // --- LEVEL 4 QUESTIONS ---
@@ -513,33 +717,33 @@ class LearningRepositoryImpl implements LearningRepository {
       lessonId: 'less_04_1_1',
       concept: 'mkdir',
       type: QuestionType.multipleChoice,
-      questionText: 'Which flag should be added to `mkdir` to create nested parent directories automatically?',
+      questionText: 'Which flag allows creating nested directories automatically?',
       options: ['-r', '-p', '-f', '-d'],
       correctAnswers: ['-p'],
-      hint: 'Think "parents".',
-      explanation: 'The `-p` flag stands for "parents" and builds intermediate directories if they do not exist.',
+      hint: 'Think parent directories.',
+      explanation: 'The `-p` (parents) flag creates parent directories if they don\'t already exist.',
     ),
     Question(
       id: 'q_10',
       lessonId: 'less_04_1_2',
       concept: 'rm',
       type: QuestionType.trueFalse,
-      questionText: 'The `rm` command deletes files permanently and does not put them in a Recycle Bin.',
+      questionText: 'In the terminal, the `rm` command deletes files permanently without using a Trash bin.',
       options: ['True', 'False'],
       correctAnswers: ['True'],
-      hint: 'Linux CLI deletes sectors directly.',
-      explanation: 'True! Be very careful with `rm` as there is no built-in graphical trash bin to retrieve deleted files.',
+      hint: 'CLI bypasses any graphic waste bin.',
+      explanation: 'True! Deletion via terminal is permanent and cannot be undone using simple OS recovery controls.',
     ),
     Question(
       id: 'q_11',
       lessonId: 'less_04_2_1',
       concept: 'tail',
       type: QuestionType.multipleChoice,
-      questionText: 'Which command is best suited for viewing the final 10 lines of a log file in real-time?',
+      questionText: 'Which command tracks a log file in real-time as lines are added?',
       options: ['cat', 'less', 'head', 'tail -f'],
       correctAnswers: ['tail -f'],
-      hint: 'To monitor a file dynamically, use follow.',
-      explanation: '`tail -f` outputs the last lines and keeps the file open to print any new lines added to it.',
+      hint: 'The option stands for follow.',
+      explanation: '`tail -f` streams newly appended logs directly to standard output dynamically.',
     ),
 
     // --- LEVEL 5 QUESTIONS ---
@@ -548,43 +752,43 @@ class LearningRepositoryImpl implements LearningRepository {
       lessonId: 'less_05_1_1',
       concept: 'Permissions',
       type: QuestionType.multipleChoice,
-      questionText: 'What do the permissions scopes "u", "g", and "o" stand for?',
+      questionText: 'What permissions are represented by the ls -l string: `-rwxr-xr-x`?',
       options: [
-        'utility, gateway, official',
-        'user, group, others',
-        'unlimited, general, restricted',
-        'user, general, others'
+        'User: rwx, Group: r-x, Others: r-x',
+        'User: rw-, Group: r--, Others: r--',
+        'User: r-x, Group: r-x, Others: r-x',
+        'none'
       ],
-      correctAnswers: ['user, group, others'],
-      hint: 'The three tiers of security access control.',
-      explanation: 'Permissions are mapped respectively to u (user/owner), g (assigned group), and o (others/all other users).',
+      correctAnswers: ['User: rwx, Group: r-x, Others: r-x'],
+      hint: 'First hyphen indicates file. Then triplets map to User, Group, Others.',
+      explanation: 'The first character is -, then triplets are rwx (user), r-x (group), and r-x (others).',
     ),
     Question(
       id: 'q_13',
       lessonId: 'less_05_1_2',
       concept: 'chmod',
       type: QuestionType.multipleChoice,
-      questionText: 'Which command adds execute permissions to a script file for the file owner?',
-      options: ['chmod o+x script.sh', 'chmod u+x script.sh', 'chmod g-w script.sh', 'chown owner script.sh'],
-      correctAnswers: ['chmod u+x script.sh'],
-      hint: 'owner stands for user "u".',
-      explanation: '`chmod u+x` tells the system to add (+) execute (x) access for the user owner (u) of the script.',
+      questionText: 'Which command removes write permissions from the Group?',
+      options: ['chmod u+x file', 'chmod g-w file', 'chmod o=r file', 'chown group file'],
+      correctAnswers: ['chmod g-w file'],
+      hint: 'Group is g, subtract is -, write is w.',
+      explanation: '`chmod g-w` instructs the system to subtract group write permissions.',
     ),
     Question(
       id: 'q_14',
       lessonId: 'less_05_1_3',
       concept: 'Numeric permissions',
       type: QuestionType.multipleChoice,
-      questionText: 'What permissions set is represented by the numeric sum "644"?',
+      questionText: 'What permissions set is represented by the numeric sum 755?',
       options: [
-        'user: rwx, group: r-x, others: r-x',
-        'user: rw-, group: r--, others: r--',
-        'user: r-x, group: r-x, others: r--',
-        'user: rw-, group: rw-, others: rw-'
+        'User: rwx, Group: rwx, Others: r-x',
+        'User: rwx, Group: r-x, Others: r-x',
+        'User: rw-, Group: r--, Others: r--',
+        'none'
       ],
-      correctAnswers: ['user: rw-, group: r--, others: r--'],
-      hint: 'Calculate: 6 = 4+2 (rw), 4 = 4 (r), 4 = 4 (r).',
-      explanation: '6 (Read+Write = 4+2), 4 (Read = 4), 4 (Read = 4) translates to user: rw-, group: r--, others: r--.',
+      correctAnswers: ['User: rwx, Group: r-x, Others: r-x'],
+      hint: '7 = 4+2+1, 5 = 4+1, 5 = 4+1.',
+      explanation: '7 (User: rwx), 5 (Group: r-x), 5 (Others: r-x) translates to 755.',
     ),
   ];
 
