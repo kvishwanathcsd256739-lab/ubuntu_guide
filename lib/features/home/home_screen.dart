@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../domain/models/learning_models.dart';
 import '../../services/learning/learning_controller.dart';
 import '../learning/learning_path_screen.dart';
 
@@ -28,6 +29,23 @@ class HomeScreen extends StatelessWidget {
             body: Center(child: Text("Unable to load student progress")),
           );
         }
+
+        // Calculate the next incomplete lesson dynamically
+        Lesson? nextLesson;
+        for (var level in controller.levels) {
+          for (var module in controller.getModulesForLevel(level.id)) {
+            for (var lesson in controller.getLessonsForModule(module.id)) {
+              if (!controller.isLessonCompleted(lesson.id)) {
+                nextLesson = lesson;
+                break;
+              }
+            }
+            if (nextLesson != null) break;
+          }
+          if (nextLesson != null) break;
+        }
+
+        final dueCount = controller.dueReviewQueue.length;
 
         // Dashboard widgets
         final welcomeHeader = Column(
@@ -152,23 +170,31 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 16),
                 _buildAgendaItem(
                   context,
-                  isDone: progress.completedLessonIds.isNotEmpty,
-                  title: "Study Lesson 1: What is Linux?",
-                  subtitle: "Introduction to open source & operating systems",
+                  isDone: nextLesson == null,
+                  title: nextLesson != null
+                      ? "Study: ${nextLesson.title}"
+                      : "Core lessons completed!",
+                  subtitle: nextLesson != null
+                      ? "Unlock new concepts and earn XP"
+                      : "You've finished the core curriculum!",
                 ),
                 const Divider(height: 24),
                 _buildAgendaItem(
                   context,
                   isDone: progress.xp >= 15,
                   title: "Earn today's XP target",
-                  subtitle: "Complete at least one lesson or quiz to hit daily goals",
+                  subtitle: "Complete lessons and quizzes to reach 15 XP",
                 ),
                 const Divider(height: 24),
                 _buildAgendaItem(
                   context,
-                  isDone: false,
-                  title: "Review weak concepts",
-                  subtitle: "Reinforce spaced repetition queue items",
+                  isDone: dueCount == 0,
+                  title: dueCount > 0
+                      ? "Review $dueCount concept card(s)"
+                      : "Memory reviews complete!",
+                  subtitle: dueCount > 0
+                      ? "Practice spaced repetition active recall"
+                      : "Your memory is sharp today!",
                 ),
               ],
             ),
