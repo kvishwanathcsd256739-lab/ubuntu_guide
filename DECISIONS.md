@@ -35,5 +35,5 @@ This document records the design and architectural choices made during the devel
 * **Requirements**:
   - Keep the Ubuntu brand palette (aubergine, warm gray, orange).
   - Avoid glowing neon lights, heavy gradients, or excessive emojis.
-  - Implement a developer-centric, clean design inspired by websites like `motion-primitives`, `shadcn/ui`, `Linear`, and `Vercel` (flat matte surfaces, crisp borders, refined layout, micro-interactions).
+  - Implement a developer-centric, clean design inspired by websites like `motion-primitives`, `Manus AI`, `shadcn/ui`, `Linear`, and `Vercel` (flat matte surfaces, crisp borders, refined layout, transparent execution/thinking steps, micro-interactions).
 * **Decision**: **Ubuntu Matte Developer Style**. Emphasize structure, clear typography, and subtle transitions rather than gamified clutter.

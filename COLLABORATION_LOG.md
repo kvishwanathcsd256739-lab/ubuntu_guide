@@ -14,6 +14,6 @@ This log captures important design, product, and architectural agreements made b
   * Proposed **ChangeNotifier** state management for core services.
   * Proposed **Adaptive Navigation Shell** (NavigationRail on desktop/web, BottomNavigationBar on mobile).
 * **Design & Visual Aesthetic Decision**:
-  * The student selected the **Ubuntu color palette** but requested a **sleek, developer-oriented, professional look** (inspired by sites like `motion-primitives`, `Vercel`, and `Linear`).
-  * **Explicit Guideline**: Avoid "vibecoded" styles (no emoji clutter, no glowing white-orange/neon violet shines). Use clean lines, elegant borders, matte aubergine/slate backgrounds, crisp typography, and subtle micro-animations.
+  * The student selected the **Ubuntu color palette** but requested a **sleek, developer-oriented, professional look** (inspired by sites like `motion-primitives`, `Manus AI`, `Vercel`, and `Linear`).
+  * **Explicit Guideline**: Avoid "vibecoded" styles (no emoji clutter, no glowing white-orange/neon violet shines). Use clean lines, elegant borders, matte aubergine/slate backgrounds, crisp typography, transparent agent status steps (inspired by Manus), and subtle micro-animations.
 * **Next Checkpoint**: Apply Theme, Create App Shell, and Build Directory Structure.
