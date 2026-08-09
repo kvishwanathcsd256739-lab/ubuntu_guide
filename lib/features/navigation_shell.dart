@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../services/learning/learning_controller.dart';
 import 'home/home_screen.dart';
 import 'learning/learning_path_screen.dart';
+import 'terminal/terminal_screen.dart';
 import 'review/review_screen.dart';
 import 'profile/profile_screen.dart';
 
@@ -25,6 +26,7 @@ class _NavigationShellState extends State<NavigationShell> {
     _screens = [
       HomeScreen(controller: widget.controller),
       LearningPathScreen(controller: widget.controller),
+      const TerminalScreen(),
       ReviewScreen(controller: widget.controller),
       ProfileScreen(controller: widget.controller),
     ];
@@ -88,6 +90,11 @@ class _NavigationShellState extends State<NavigationShell> {
                     label: Text('Learning'),
                   ),
                   NavigationRailDestination(
+                    icon: Icon(Icons.terminal_outlined),
+                    selectedIcon: Icon(Icons.terminal),
+                    label: Text('Terminal'),
+                  ),
+                  NavigationRailDestination(
                     icon: Icon(Icons.autorenew_outlined),
                     selectedIcon: Icon(Icons.autorenew),
                     label: Text('Review'),
@@ -139,6 +146,11 @@ class _NavigationShellState extends State<NavigationShell> {
                 icon: Icon(Icons.menu_book_outlined),
                 activeIcon: Icon(Icons.menu_book),
                 label: 'Learning',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.terminal_outlined),
+                activeIcon: Icon(Icons.terminal),
+                label: 'Terminal',
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.autorenew_outlined),
