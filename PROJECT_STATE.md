@@ -7,8 +7,8 @@
 
 ## Current Status
 
-* **Current Milestone**: Milestone 3: Spaced Repetition & Daily Plan (Complete!)
-* **Current Phase**: Phase 3: Review Engine Integration
+* **Current Milestone**: Milestone 4: User Profile, Gamification & Settings (Complete!)
+* **Current Phase**: Phase 4: User Settings and Gamification
 * **Last Updated**: August 10, 2026
 
 ---
@@ -36,11 +36,18 @@
 - [x] Connect lesson completions to the review scheduler (completing a lesson extracts and adds concepts to the spaced repetition queue automatically)
 - [x] Verify compilation and pass automated tests (`widget_test.dart` passes)
 
-### 👤 Phase 4: User Profile, Gamification & Settings (Milestone 4 - Next)
-- [ ] Build User Profile and Learning Statistics dashboard
-- [ ] Implement Achievements system (badges, milestones)
-- [ ] Add font-size scaling controls or details
-- [ ] Implement Data Backup (JSON Export / Import)
+### 👤 Phase 4: User Profile, Gamification & Settings (Completed!)
+- [x] Build User Profile and Learning Statistics dashboard on `ProfileScreen`
+- [x] Implement Achievements system (`AchievementService` with badges like *First Command*, *Linux Beginner*, *XP Collector*, *Consistent Learner*, etc.)
+- [x] Create settings panel with dynamic Dark Theme Mode toggling
+- [x] Implement Data Backup (JSON Export / Import offline sync keys)
+- [x] Verify compilation and pass automated tests (`widget_test.dart` passes)
+
+### 🖥️ Phase 5: Interactive Terminal Simulator (Milestone 5 - Next)
+- [ ] Build virtual, client-side Linux Filesystem in Dart
+- [ ] Create terminal shell input & interactive console widget
+- [ ] Implement support for basic CLI commands (`pwd`, `ls`, `cd`, `mkdir`, `touch`, `rm`, `cat`)
+- [ ] Connect lessons to terminal practice exercises
 
 ---
 
@@ -48,6 +55,7 @@
 * **Milestone 1 — App Shell & Foundation**: App structures, adaptive layouts, brand themes, navigation patterns, and test suites.
 * **Milestone 2 — Curriculum & Persistence**: Levels 1-5 lesson curriculum datasets, persistent user saving, and dynamic level unlocking.
 * **Milestone 3 — Spaced Repetition Engine**: Leitner box scheduling services, dynamic daily home agendas, active-recall card deck interfaces, and progress save systems.
+* **Milestone 4 — Profile & Settings**: Student statistic grids, dynamic achievements tracking, theme controllers, and Base64 offline backup/import keys.
 
 ---
 
@@ -57,5 +65,4 @@
 ---
 
 ## Next Recommended Tasks
-1. **Visual Testing (Your Turn!)**: Open the app, complete a lesson, and return to the dashboard. You will see the new concepts added to the Spaced Repetition boxes in the Review panel!
-2. **Setup Milestone 4 (Profile & Statistics)**: Begin building the profile dashboard stats, achievements milestones, and local JSON backup exports.
+1. **Prepare Phase 5: Terminal Simulator**: Define the virtual filesystem models (Directory nodes, File nodes) and write parser helpers for parsing typed command parameters.

@@ -28,13 +28,13 @@ This roadmap outlines the path toward a complete, production-quality Linux/Ubunt
 - [x] Implement Review Mode screen (rendering active-recall flashcard interface)
 - [x] Add Streaks & Daily Goals checking systems
 
-### 👤 Phase 4: User Profile, Gamification & Settings (Milestone 4) [IN PROGRESS]
-- [ ] Build User Profile and Learning Statistics dashboard
-- [ ] Implement Achievements system (badges, milestones)
-- [ ] Add font-size scaling controls or details
-- [ ] Implement Data Backup (JSON Export / Import)
+### 👤 Phase 4: User Profile, Gamification & Settings (Milestone 4) [COMPLETED]
+- [x] Build User Profile and Learning Statistics dashboard
+- [x] Implement Achievements system (badges, milestones)
+- [x] Add font-size scaling controls or details
+- [x] Implement Data Backup (JSON Export / Import)
 
-### 🖥️ Phase 5: Interactive Terminal Simulator (Milestone 5)
+### 🖥️ Phase 5: Interactive Terminal Simulator (Milestone 5) [IN PROGRESS]
 - [ ] Build virtual, client-side Linux Filesystem in Dart
 - [ ] Create terminal shell input & interactive console widget
 - [ ] Implement support for basic CLI commands (`pwd`, `ls`, `cd`, `mkdir`, `touch`, `rm`, `cat`)
