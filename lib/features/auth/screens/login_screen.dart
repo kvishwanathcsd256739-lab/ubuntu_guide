@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../../core/config/supabase_config.dart';
 import '../../../services/learning/learning_controller.dart';
 import 'signup_screen.dart';
 
@@ -19,6 +21,164 @@ class _LoginScreenState extends State<LoginScreen> {
 
   bool _isLoading = false;
   bool _obscurePassword = true;
+  bool _isPlaceholderActive = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkPlaceholderStatus();
+  }
+
+  Future<void> _checkPlaceholderStatus() async {
+    final prefs = await SharedPreferences.getInstance();
+    final customUrl = prefs.getString('supabase_url') ?? '';
+    setState(() {
+      _isPlaceholderActive = customUrl.isEmpty &&
+          SupabaseConfig.url.contains('ex-url-placeholder.supabase.co');
+    });
+  }
+
+  Widget _buildWarningBanner(ThemeData theme) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFE95420).withOpacity(0.12),
+        border: Border.all(color: const Color(0xFFE95420).withOpacity(0.4)),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.warning_amber_rounded, color: Color(0xFFE95420), size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  "Supabase Setup Required",
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: const Color(0xFFE95420),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          const Text(
+            "The app is running with placeholder connection values. Custom user profiles, progress sync, and database RLS isolation require valid project credentials.",
+            style: TextStyle(fontSize: 12, height: 1.3),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            height: 32,
+            child: ElevatedButton(
+              onPressed: _showCredentialsDialog,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFE95420),
+                foregroundColor: Colors.white,
+                padding: EdgeInsets.zero,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
+              child: const Text("Configure Connection", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _showCredentialsDialog() async {
+    final prefs = await SharedPreferences.getInstance();
+    final currentUrl = prefs.getString('supabase_url') ?? '';
+    final currentKey = prefs.getString('supabase_anon_key') ?? '';
+
+    final urlInput = TextEditingController(text: currentUrl);
+    final keyInput = TextEditingController(text: currentKey);
+
+    if (!mounted) return;
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Row(
+          children: [
+            Icon(Icons.settings, color: Color(0xFFE95420)),
+            SizedBox(width: 8),
+            Text("Supabase Setup"),
+          ],
+        ),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                "Provide your Supabase credentials to enable sync. Restart the app after saving.",
+                style: TextStyle(fontSize: 13),
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: urlInput,
+                decoration: const InputDecoration(
+                  labelText: "Supabase Project URL",
+                  hintText: "https://your-project.supabase.co",
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: keyInput,
+                maxLines: 3,
+                decoration: const InputDecoration(
+                  labelText: "Anon/Publishable API Key",
+                  hintText: "eyJhbGciOiJIUzI1NiIsInR5cCI6...",
+                  border: OutlineInputBorder(),
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Cancel"),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              final newUrl = urlInput.text.trim();
+              final newKey = keyInput.text.trim();
+
+              await prefs.setString('supabase_url', newUrl);
+              await prefs.setString('supabase_anon_key', newKey);
+
+              if (!context.mounted) return;
+              Navigator.pop(context); // Pop dialog
+
+              showDialog(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: const Text("Settings Saved!"),
+                  content: const Text(
+                    "Credentials successfully saved to device storage.\n\n"
+                    "Please restart your app (close it or type 'R' in the run console) to apply the connection changes.",
+                  ),
+                  actions: [
+                    ElevatedButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text("Got it"),
+                    ),
+                  ],
+                ),
+              );
+            },
+            child: const Text("Save & Apply"),
+          ),
+        ],
+      ),
+    );
+  }
 
   Future<void> _handleLogin() async {
     if (!_formKey.currentState!.validate()) return;
@@ -133,6 +293,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    if (_isPlaceholderActive) ...[
+                      _buildWarningBanner(theme),
+                      const SizedBox(height: 24),
+                    ],
                     // Brand Icon & Title
                     const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -273,6 +437,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(height: 16),
+                    TextButton.icon(
+                      onPressed: _showCredentialsDialog,
+                      icon: const Icon(Icons.settings, size: 16, color: Color(0xFFE95420)),
+                      label: const Text(
+                        "Configure Supabase Connection",
+                        style: TextStyle(color: Color(0xFFE95420), fontSize: 13),
+                      ),
                     ),
                   ],
                 ),

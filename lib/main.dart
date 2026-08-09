@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/config/supabase_config.dart';
 import 'core/theme/app_theme.dart';
@@ -10,9 +11,16 @@ import 'features/auth/screens/auth_gate.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
+  final prefs = await SharedPreferences.getInstance();
+  final customUrl = prefs.getString('supabase_url');
+  final customKey = prefs.getString('supabase_anon_key');
+
+  final url = (customUrl != null && customUrl.isNotEmpty) ? customUrl : SupabaseConfig.url;
+  final anonKey = (customKey != null && customKey.isNotEmpty) ? customKey : SupabaseConfig.anonKey;
+
   await Supabase.initialize(
-    url: SupabaseConfig.url,
-    anonKey: SupabaseConfig.anonKey,
+    url: url,
+    anonKey: anonKey,
   );
 
   runApp(const MyApp());
