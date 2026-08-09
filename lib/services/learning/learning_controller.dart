@@ -229,4 +229,11 @@ class LearningController extends ChangeNotifier {
     await _repository.saveStudentProgress(_progress!);
     notifyListeners();
   }
+
+  /// Overwrites current student progress (e.g. from a backup import)
+  Future<void> importProgress(StudentProgress newProgress) async {
+    _progress = newProgress;
+    await _repository.saveStudentProgress(_progress!);
+    notifyListeners();
+  }
 }

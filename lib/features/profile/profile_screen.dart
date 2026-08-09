@@ -1,6 +1,10 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../services/learning/learning_controller.dart';
+import '../../services/progress/achievement_service.dart';
 import '../../core/theme/theme_manager.dart';
+import '../../domain/models/learning_models.dart';
 
 class ProfileScreen extends StatelessWidget {
   final LearningController controller;
@@ -10,6 +14,9 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final width = MediaQuery.of(context).size.width;
+    final isDesktop = width >= 1024;
+    final achievementService = AchievementService();
 
     return Scaffold(
       body: SafeArea(
@@ -24,11 +31,67 @@ class ProfileScreen extends StatelessWidget {
             final totalCompleted = progress.completedLessonIds.length;
             final masteredCount = progress.conceptMastery.values.where((v) => v >= 90).length;
 
+            final statsGrid = GridView.count(
+              crossAxisCount: isDesktop ? 4 : 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              childAspectRatio: isDesktop ? 2.0 : 1.5,
+              children: [
+                _buildProfileStatCard(theme, "XP Points", "${progress.xp}", Icons.star_border),
+                _buildProfileStatCard(theme, "Active Streak", "${progress.streakCount} days", Icons.local_fire_department_outlined),
+                _buildProfileStatCard(theme, "Completed Lessons", "$totalCompleted", Icons.check_circle_outline),
+                _buildProfileStatCard(theme, "Mastered Topics", "$masteredCount", Icons.psychology_outlined),
+              ],
+            );
+
+            // Filter achievements
+            final achievementsList = achievementService.achievements;
+            final unlockedAchievements = achievementsList.where((ach) => ach.isUnlocked(progress, controller)).toList();
+
+            final achievementsSection = Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      "ACHIEVEMENTS",
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    Text(
+                      "${unlockedAchievements.length} / ${achievementsList.length} Unlocked",
+                      style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: isDesktop ? 4 : 1,
+                    crossAxisSpacing: 16,
+                    mainAxisSpacing: 16,
+                    childAspectRatio: isDesktop ? 1.4 : 4.5,
+                  ),
+                  itemCount: achievementsList.length,
+                  itemBuilder: (context, index) {
+                    final ach = achievementsList[index];
+                    final isUnlocked = ach.isUnlocked(progress, controller);
+                    return _buildAchievementCard(theme, ach, isUnlocked);
+                  },
+                ),
+              ],
+            );
+
             return SingleChildScrollView(
               padding: const EdgeInsets.all(24.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Title
                   Text(
                     "Student Profile",
                     style: theme.textTheme.headlineMedium,
@@ -86,57 +149,63 @@ class ProfileScreen extends StatelessWidget {
                   const SizedBox(height: 24),
 
                   // Stats grid
-                  Text(
-                    "LEARNING STATS",
-                    style: theme.textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 12),
-                  GridView.count(
-                    crossAxisCount: 2,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    crossAxisSpacing: 16,
-                    mainAxisSpacing: 16,
-                    childAspectRatio: 1.6,
-                    children: [
-                      _buildProfileStatCard(theme, "XP Points", "${progress.xp}", Icons.star_border),
-                      _buildProfileStatCard(theme, "Active Streak", "${progress.streakCount} days", Icons.local_fire_department_outlined),
-                      _buildProfileStatCard(theme, "Completed Lessons", "$totalCompleted", Icons.check_circle_outline),
-                      _buildProfileStatCard(theme, "Mastered Topics", "$masteredCount", Icons.psychology_outlined),
-                    ],
-                  ),
-                  const SizedBox(height: 28),
+                  statsGrid,
+                  const SizedBox(height: 32),
 
-                  // Preferences Settings
+                  // Achievements grid
+                  achievementsSection,
+                  const SizedBox(height: 32),
+
+                  // Settings / Preferences Section
                   Text(
-                    "PREFERENCES",
+                    "PREFERENCES & BACKUP",
                     style: theme.textTheme.titleMedium,
                   ),
                   const SizedBox(height: 12),
                   Card(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                      child: ValueListenableBuilder<ThemeMode>(
-                        valueListenable: ThemeManager.themeModeNotifier,
-                        builder: (context, currentMode, _) {
-                          final isDark = currentMode == ThemeMode.dark;
-                          return SwitchListTile(
-                            contentPadding: EdgeInsets.zero,
-                            title: const Text("Dark Theme Mode"),
-                            subtitle: const Text("Use the sleek dark-slate developer interface"),
-                            value: isDark,
-                            activeColor: const Color(0xFFE95420),
-                            onChanged: (val) {
-                              ThemeManager.toggleTheme(val);
+                      padding: const EdgeInsets.all(16.0),
+                      child: Column(
+                        children: [
+                          ValueListenableBuilder<ThemeMode>(
+                            valueListenable: ThemeManager.themeModeNotifier,
+                            builder: (context, currentMode, _) {
+                              final isDark = currentMode == ThemeMode.dark;
+                              return SwitchListTile(
+                                contentPadding: EdgeInsets.zero,
+                                title: const Text("Dark Theme Mode"),
+                                subtitle: const Text("Use the sleek dark-slate developer interface"),
+                                value: isDark,
+                                activeColor: const Color(0xFFE95420),
+                                onChanged: (val) {
+                                  ThemeManager.toggleTheme(val);
+                                },
+                              );
                             },
-                          );
-                        },
+                          ),
+                          const Divider(),
+                          ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: const Text("Export Backup Data"),
+                            subtitle: const Text("Copy all progress stats to sync between devices"),
+                            trailing: const Icon(Icons.copy_outlined),
+                            onTap: () => _exportBackup(context, progress),
+                          ),
+                          const Divider(),
+                          ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: const Text("Import Backup Data"),
+                            subtitle: const Text("Restore progress stats using a copied backup code"),
+                            trailing: const Icon(Icons.upload_file_outlined),
+                            onTap: () => _importBackup(context),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 32),
 
-                  // Data management
+                  // Danger zone
                   Text(
                     "DANGER ZONE",
                     style: theme.textTheme.titleMedium?.copyWith(color: Colors.red),
@@ -208,6 +277,219 @@ class ProfileScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildAchievementCard(ThemeData theme, Achievement ach, bool isUnlocked) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: isUnlocked ? theme.colorScheme.surface : theme.colorScheme.surface.withOpacity(0.4),
+        border: Border.all(
+          color: isUnlocked ? ach.color.withOpacity(0.5) : theme.colorScheme.outline,
+          width: isUnlocked ? 1.5 : 1.0,
+        ),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // Badge Icon
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: isUnlocked ? ach.color.withOpacity(0.1) : theme.colorScheme.outline.withOpacity(0.2),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              ach.icon,
+              color: isUnlocked ? ach.color : theme.hintColor,
+              size: 24,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        ach.title,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                          color: isUnlocked ? theme.textTheme.titleMedium?.color : theme.hintColor,
+                        ),
+                      ),
+                    ),
+                    if (isUnlocked)
+                      const Icon(Icons.check_circle, color: Colors.green, size: 14),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  ach.description,
+                  style: theme.textTheme.bodyMedium?.copyWith(fontSize: 12),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // --- DATA BACKUP HANDLERS ---
+  void _exportBackup(BuildContext context, StudentProgress progress) {
+    final theme = Theme.of(context);
+    final jsonStr = json.encode(progress.toJson());
+    final base64Code = base64.encode(utf8.encode(jsonStr));
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text("Export Backup Progress"),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Copy the sync key below. You can paste this code on any device to restore your learning history.",
+                style: theme.textTheme.bodyMedium,
+              ),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(12),
+                constraints: const BoxConstraints(maxHeight: 120),
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: theme.brightness == Brightness.dark
+                      ? const Color(0xFF0F0B11)
+                      : const Color(0xFFF3F4F6),
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: theme.colorScheme.outline),
+                ),
+                child: SingleChildScrollView(
+                  child: SelectableText(
+                    base64Code,
+                    style: const TextStyle(
+                      fontFamily: 'Courier',
+                      fontSize: 11,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Close"),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: base64Code));
+                Navigator.pop(context);
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text("Sync key copied to clipboard!"),
+                    duration: Duration(seconds: 2),
+                  ),
+                );
+              },
+              child: const Text("Copy Sync Key"),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _importBackup(BuildContext context) {
+    final theme = Theme.of(context);
+    final textController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text("Import Progress Data"),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "Paste your copied backup sync key below to overwrite and restore your progress.",
+                style: theme.textTheme.bodyMedium,
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: textController,
+                maxLines: 4,
+                decoration: InputDecoration(
+                  hintText: "Paste sync key code here...",
+                  hintStyle: TextStyle(fontSize: 12, color: theme.hintColor),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                ),
+                style: const TextStyle(fontFamily: 'Courier', fontSize: 11),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text("Cancel"),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                final input = textController.text.trim();
+                if (input.isEmpty) return;
+
+                try {
+                  final decodedStr = utf8.decode(base64.decode(input));
+                  final Map<String, dynamic> jsonMap = json.decode(decodedStr);
+
+                  // Quick structural validation
+                  if (jsonMap.containsKey('completedLessonIds') && jsonMap.containsKey('xp')) {
+                    final importedProgress = StudentProgress.fromJson(jsonMap);
+                    
+                    await controller.importProgress(importedProgress);
+                    
+                    if (context.mounted) {
+                      Navigator.pop(context);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text("Progress successfully restored!"),
+                          backgroundColor: Colors.green,
+                        ),
+                      );
+                    }
+                  } else {
+                    throw Exception("Missing core keys");
+                  }
+                } catch (e) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text("Error: Invalid backup key format."),
+                      backgroundColor: Colors.red,
+                    ),
+                  );
+                }
+              },
+              child: const Text("Restore Data"),
+            ),
+          ],
+        );
+      },
     );
   }
 
