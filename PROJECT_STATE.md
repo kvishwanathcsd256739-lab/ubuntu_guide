@@ -7,8 +7,8 @@
 
 ## Current Status
 
-* **Current Milestone**: Milestone 1: App Foundation & Core Learning Engine (Complete!)
-* **Current Phase**: Phase 1: Setup and Architecture
+* **Current Milestone**: Milestone 2: Curriculum Integration & Offline Persistence (Complete!)
+* **Current Phase**: Phase 2: Learning Engine Integration
 * **Last Updated**: August 10, 2026
 
 ---
@@ -16,39 +16,43 @@
 ## Active Tasks & Progress
 
 ### 🧱 Phase 1: Foundation & Infrastructure (Completed!)
-- [x] Initial environment setup and verification (`flutter doctor`, `devices` checked)
+- [x] Initial environment setup and verification
 - [x] Git repository initialization
-- [x] Directory and folder structure setup (Clean Architecture, Feature-first)
-- [x] Theme configuration (Ubuntu Dark/Light Developer-Focused Matte Theme)
-- [x] Adaptive Navigation shell (NavigationRail for desktop/web, BottomNavigationBar for mobile)
-- [x] Dashboard Screen UI (streaks, XP, core course card, daily agenda, mastery level progress list)
-- [x] Learning Path Screen UI (Levels list, Module bullet list, and clickable Lesson cards)
-- [x] Core domain models defined (`LinuxLevel`, `LinuxModule`, `Lesson`, `LessonSection`, `Question`, `StudentProgress`)
-- [x] In-memory database & repository interface setup (`LearningRepository` and `LearningRepositoryImpl`)
-- [x] Lesson Screen UI (rendering markdown-like sections, monospaced terminal code blocks with clipboard copy, tips/warning callout blocks, and quiz path validation)
-- [x] Question Screen UI (interactive multiple-choice and true-false quizzes, check-answers, detailed explanation panels, progress bar, and score results dialogs)
-- [x] Profile Screen UI (user stats, dynamic light/dark theme switch, and danger zone progress-reset dialogs)
-- [x] Review Screen UI (spaced repetition placeholder layout and explanation panel)
-- [x] Automated QA unit tests compiled and passed (`widget_test.dart` passes)
+- [x] Directory and folder structure setup
+- [x] Theme configuration (Ubuntu Brand Theme)
+- [x] Adaptive Navigation shell (Sidebar vs Bottom Nav)
 
-### 📚 Phase 2: Curriculum Integration & Spaced Repetition (Milestone 2 - Next)
-- [ ] Research/Integrate formal local database (SQLite/sqflite or Object DB like Hive/Isar)
-- [ ] Feed curriculum levels 01 to 05 into DB assets
-- [ ] Build basic daily review engine calculations
+### 📚 Phase 2: Curriculum Integration & Offline Persistence (Completed!)
+- [x] Transition from in-memory to persistent storage (`shared_preferences` integration)
+- [x] Add dynamic level-unlocking system (completing all lessons in a level unlocks the next level)
+- [x] Feed complete curriculum structure for Levels 01 to 05:
+  - **Level 1: Linux Fundamentals** (Kernel, GNU/Linux, Ubuntu Server/Desktop, Server Dominance)
+  - **Level 2: Terminal Fundamentals** (Opening terminal, prompt vars, cd, ls, pwd, arguments, flags)
+  - **Level 3: Linux Filesystem** (Unified Root /, FHS, /etc configuration folder, /bin user executable folder, /home workspaces)
+  - **Level 4: Files & Directories** (touch, mkdir, cp, mv, rm CRUD actions, cat, less, head, tail view utilities)
+  - **Level 5: Permissions** (rwx permissions, user/group/others, chmod symbolic modifiers, numeric 755/644 calculations)
+- [x] Formulate quiz questions testing comprehension (multiple-choice and true/false) for all Levels 1-5
+- [x] Integrate mock testing in `widget_test.dart` to verify persistent loading layers
+
+### 🔄 Phase 3: Spaced Repetition & Daily Plan (Milestone 3 - Next)
+- [ ] Develop Spaced Repetition Service (Leitner or SuperMemo-2 scheduling model)
+- [ ] Create Daily Plan Generator (creating dynamic learning/review pipelines)
+- [ ] Implement Review Mode screen (rendering active-recall question cards)
+- [ ] Add Streaks & Daily Goals checking systems
 
 ---
 
 ## Completed Milestones
-* **Milestone 1 — App Shell & Foundation**: Established project core layers, layouts, brand themes, navigation patterns, mock repo datasets, quiz structures, and visual screens. Tested and compiles 100% green.
+* **Milestone 1 — App Shell & Foundation**: App structures, adaptive shells, custom dark themes, mock repositories, and test suits.
+* **Milestone 2 — Curriculum & Persistence**: Full Levels 1-5 curriculum lessons and database question integrations, persistent user save states, and level unlock workflows.
 
 ---
 
 ## Known Bugs & Issues
-* None. All tests are passing and compilation is warnings-free.
+* None. All tests are passing cleanly and the app builds smoothly.
 
 ---
 
 ## Next Recommended Tasks
-1. **Present Milestone 1 for Visual Verification**: The student can launch the application (Chrome web or Windows desktop) and click through the Home, Learning Path, Lesson, Quiz, Profile theme switcher, and Reset settings.
-2. **Architecture Decision for Database**: Discuss adding the SQLite (`sqflite`) package or `hive` for persistent offline-first progress storage.
-3. **Build curriculum content**: Import Levels 2, 3, 4, 5 into JSON files to load into database assets.
+1. **Interactive Review**: Review how the database holds state after completing Lesson 1 & Lesson 2 and scoring quiz questions.
+2. **Review Screen Setup (Milestone 3)**: Replace the Spaced Repetition static placeholder screen with an active recall system.

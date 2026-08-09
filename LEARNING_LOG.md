@@ -4,37 +4,54 @@ This log tracks the concepts, features, and lessons that the student has learned
 
 ---
 
-## 🎯 Current Level: Beginner (Foundation Complete!)
-* **Focus**: Setting up the Flutter environment, project structure, adaptive layouts, Material 3 theming, and ChangeNotifier state management.
+## 🎯 Current Level: Intermediate (Milestone 2 Complete!)
+* **Focus**: Persistent local storage, JSON serialization, dynamic level unlocks, and Levels 01 to 05 curriculum.
 
 ---
 
 ## 📚 Flutter & Dart Concepts Learned
 
 ### 🧱 Widgets & UI
-- [x] **StatelessWidget**: Widgets that do not store state and only rebuild when their constructor parameters change. Used for stateless screens like `HomeScreen` and stat cards.
-- [x] **StatefulWidget**: Widgets that maintain a mutable state block that can trigger a UI rebuild via `setState()`. Used for interactive screens like `LessonScreen` and `QuestionScreen`.
-- [x] **Column & Row**: Layout widgets for vertical and horizontal alignment.
-- [x] **Navigation & Page Routes**: Swapping pages programmatically and launching temporary screens via `Navigator.push`.
-- [x] **Material 3 Theme**: Building customized light/dark color palettes and passing theme tokens down via `Theme.of(context)`.
-- [x] **ValueListenableBuilder**: Reactively rebuilding specific parts of the widget tree when a simple value (like the app's `ThemeMode`) notifies changes.
-- [x] **NavigationRail & BottomNavigationBar**: Creating responsive desktop side-drawers and mobile bottom bar navigation systems that switch layouts automatically based on screen width.
+- [x] **StatelessWidget & StatefulWidget**: Core widget construction patterns.
+- [x] **Navigation & Page Routes**: Transitioning between the learning path, lessons, and interactive quiz sheets.
+- [x] **Adaptive Navigation**: Displaying NavigationRail (sidebar) for desktop/web and BottomNavigationBar for mobile.
+- [x] **ValueListenableBuilder**: Rebuilding specific layouts when the ThemeManager toggles Light/Dark Mode.
 
 ### 🌐 Data & State
-- [x] **ChangeNotifier**: A class that can be extended to manage application state and notify observers when it changes. Used for our global `LearningController`.
-- [x] **ListenableBuilder**: A modern widget that listens to a `Listenable` (like `ChangeNotifier`) and automatically rebuilds its children whenever the controller notifies changes. Used on `HomeScreen` and `ProfileScreen`.
-- [x] **Repository Pattern**: Abstracting the source of data (in-memory vs database) behind a contract (`LearningRepository`), allowing the UI to remain unaffected by data source changes.
+- [x] **shared_preferences Integration**: Storing persistent data key-value pairs (XP, streaks) and serialized JSON strings (StudentProgress) locally.
+- [x] **JSON Serialization**: Writing `toJson()` and `fromJson()` mappings in Dart to encode complex objects into flat strings.
+- [x] **ChangeNotifier / ListenableBuilder**: Notifying and reactively redrawing UI pages when completing actions.
+- [x] **Dynamic Progression Rules**: Programmatic checking of module levels to unlock subsequent items.
 
 ---
 
 ## 🐧 Linux Concepts Covered
-- [x] **Linux Kernel**: Sits between hardware and applications; manages CPU, memory, and devices.
-- [x] **User Space vs Kernel Space**: Memory protection system separating core OS processes from user programs.
-- [x] **Distributions (Distros)**: Operating systems bundling the Linux kernel with utility tools (e.g., Ubuntu, Debian).
-- [x] **Server vs Desktop**: Server has no GUI and interacts via CLI; desktop includes graphical environments like GNOME.
+
+### 📁 Level 01 — Linux Fundamentals
+* Linux kernel duties (CPU, RAM, device interface).
+* Open source distribution packages (Debian vs Ubuntu).
+* Server CLI advantages vs personal GUI interfaces.
+
+### 🐚 Level 02 — Terminal Fundamentals
+* Structure of prompts (`student@ubuntu:~$ `).
+* Command line anatomy (`command [flags] [arguments]`).
+* Basic tools: `pwd`, `ls`, and `cd`.
+
+### 🌳 Level 03 — Linux Filesystem
+* Unified root directory (`/`).
+* FHS standard directories: `/etc` (config), `/bin` (executables), and `/home` (workspaces).
+
+### 📝 Level 04 — Files & Directories
+* File operations: `touch` (create), `mkdir` (folder), `cp` (copy), `mv` (rename/move), `rm` (delete).
+* Reading file data: `cat` (all), `less` (scrollable), `head` (first lines), and `tail` (last lines / logging stream).
+
+### 🔑 Level 05 — Permissions
+* Three scopes: User, Group, and Others (u, g, o).
+* Permission flags: Read, Write, and Execute (r, w, x).
+* Modify permissions: Symbolic commands (`chmod u+x`) and numeric octal calculations (e.g. `755` = `rwxr-xr-x`, `644` = `rw-r--r--`).
 
 ---
 
 ## 🛠️ Challenges & Problems Solved
-- **Dart String Interpolation**: Discovered that a `$` symbol inside a regular single-quoted string represents a variable reference. Escaped it using `\$` to prevent compilation failures when displaying shell prompts (e.g. `student@ubuntu:~\$ `).
-- **Theme Data Types**: Fixed the type mismatch by using `CardThemeData` and `DialogThemeData` (instead of the widget classes `CardTheme` and `DialogTheme`) in the MaterialApp's ThemeData.
+* **MissingPluginException in Widget Tests**: Configured `SharedPreferences.setMockInitialValues({});` before building widget trees in `widget_test.dart` to prevent platform channel failures during automated QA testing.
+* **Escaping Prompt Syntax**: Solved compilation errors caused by Dart string interpolation reading command prompts by escaping `$` symbols inside multi-line strings (`\$`).

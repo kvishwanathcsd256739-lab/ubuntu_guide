@@ -15,21 +15,18 @@ This roadmap outlines the path toward a complete, production-quality Linux/Ubunt
 - [x] Setup initial routing & layout (Home, Learning Path, Review, Profile)
 - [x] Develop simple local database structure for progress persistence (mock in-memory repository implementation)
 
-### 📚 Phase 2: Curriculum Integration & Core Learning Engine (Milestone 2) [IN PROGRESS]
-- [ ] Implement Curriculum Database with Level 01 Content (Linux Fundamentals)
-- [ ] Create Lesson Renderer supporting concepts, examples, commands, and quick-checks
-- [ ] Develop Question Engine supporting:
-  - Multiple choice
-  - True/False
-  - Command building / ordering
-- [ ] Implement Mastery & XP evaluation services
-- [ ] Enable local persistence for Lesson Progress and XP
+### 📚 Phase 2: Curriculum Integration & Core Learning Engine (Milestone 2) [COMPLETED]
+- [x] Transition from in-memory to persistent storage (`shared_preferences` integration)
+- [x] Feed curriculum levels 01 to 05 into DB assets (comprising lessons and quizzes)
+- [x] Implement dynamic level-unlocking system
+- [x] Enable local persistence for Lesson Progress, XP, streaks, and mastery levels
+- [x] Compile and pass QA tests (`widget_test.dart` passes)
 
-### 🔄 Phase 3: Spaced Repetition & Daily Plan (Milestone 3)
-- [ ] Develop Spaced Repetition Service (Leitner or SuperMemo-2 baseline)
-- [ ] Create Daily Plan Generator (personalized daily tasks)
-- [ ] Implement Review Mode screen
-- [ ] Add Weekly Streaks & Daily Goals tracker
+### 🔄 Phase 3: Spaced Repetition & Daily Plan (Milestone 3) [IN PROGRESS]
+- [ ] Develop Spaced Repetition Service (Leitner or SuperMemo-2 scheduling model)
+- [ ] Create Daily Plan Generator (creating dynamic learning/review pipelines)
+- [ ] Implement Review Mode screen (rendering active-recall question cards)
+- [ ] Add Streaks & Daily Goals checking systems
 
 ### 👤 Phase 4: User Profile, Gamification & Settings (Milestone 4)
 - [ ] Build User Profile and Learning Statistics dashboard
