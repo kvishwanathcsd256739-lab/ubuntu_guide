@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../domain/models/learning_models.dart';
 import '../../services/learning/learning_controller.dart';
+import '../tutor/ai_tutor_bottom_sheet.dart';
 import 'question_screen.dart';
 
 class LessonScreen extends StatefulWidget {
@@ -75,11 +76,16 @@ class _LessonScreenState extends State<LessonScreen> {
         title: Text(lesson.title),
         actions: [
           IconButton(
-            icon: const Icon(Icons.help_outline),
+            icon: const Icon(Icons.psychology_outlined),
+            tooltip: "Ask AI Tutor",
             onPressed: () {
-              // Option for AI tutor trigger in the future
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("AI Tutor will be integrated here in Milestone 6.")),
+              final contextText = lesson.sections.isNotEmpty ? lesson.sections[0].body : '';
+              AITutorBottomSheet.show(
+                context,
+                contextTitle: lesson.title,
+                initialPrompt: "I am studying the lesson '${lesson.title}'. "
+                    "Section Context: '$contextText'. "
+                    "Please briefly summarize the core problem and explain why we use this concept in Linux.",
               );
             },
           ),

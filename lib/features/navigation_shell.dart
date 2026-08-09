@@ -3,6 +3,7 @@ import '../services/learning/learning_controller.dart';
 import 'home/home_screen.dart';
 import 'learning/learning_path_screen.dart';
 import 'terminal/terminal_screen.dart';
+import 'tutor/tutor_screen.dart';
 import 'review/review_screen.dart';
 import 'profile/profile_screen.dart';
 
@@ -27,6 +28,7 @@ class _NavigationShellState extends State<NavigationShell> {
       HomeScreen(controller: widget.controller),
       LearningPathScreen(controller: widget.controller),
       const TerminalScreen(),
+      const TutorScreen(),
       ReviewScreen(controller: widget.controller),
       ProfileScreen(controller: widget.controller),
     ];
@@ -95,6 +97,11 @@ class _NavigationShellState extends State<NavigationShell> {
                     label: Text('Terminal'),
                   ),
                   NavigationRailDestination(
+                    icon: Icon(Icons.psychology_outlined),
+                    selectedIcon: Icon(Icons.psychology),
+                    label: Text('AI Tutor'),
+                  ),
+                  NavigationRailDestination(
                     icon: Icon(Icons.autorenew_outlined),
                     selectedIcon: Icon(Icons.autorenew),
                     label: Text('Review'),
@@ -151,6 +158,11 @@ class _NavigationShellState extends State<NavigationShell> {
                 icon: Icon(Icons.terminal_outlined),
                 activeIcon: Icon(Icons.terminal),
                 label: 'Terminal',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.psychology_outlined),
+                activeIcon: Icon(Icons.psychology),
+                label: 'AI Tutor',
               ),
               BottomNavigationBarItem(
                 icon: Icon(Icons.autorenew_outlined),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../services/terminal/terminal_session.dart';
+import '../tutor/ai_tutor_bottom_sheet.dart';
 
 class TerminalScreen extends StatefulWidget {
   const TerminalScreen({super.key});
@@ -131,16 +132,40 @@ class _TerminalScreenState extends State<TerminalScreen> {
                       ),
                     ],
                   ),
-                  OutlinedButton.icon(
-                    onPressed: () {
-                      setState(() {
-                        _session.filesystem.resetToDefault();
-                        _session.outputLines.add("--- Virtual Filesystem Reset Back to Default ---");
-                      });
-                      _scrollToBottom();
-                    },
-                    icon: const Icon(Icons.refresh, size: 16),
-                    label: const Text("Reset VFS"),
+                  Row(
+                    children: [
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          final history = _session.commandHistory;
+                          final lastCmd = history.isNotEmpty ? history.last : '';
+                          AITutorBottomSheet.show(
+                            context,
+                            contextTitle: "Terminal Command",
+                            initialPrompt: lastCmd.isNotEmpty
+                                ? "Explain what the command '$lastCmd' does in Ubuntu Linux and detail how its output works."
+                                : "How do I start running commands in the Ubuntu terminal? What are the first commands I should try?",
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF77216F), // Aubergine
+                          foregroundColor: Colors.white,
+                        ),
+                        icon: const Icon(Icons.psychology, size: 16),
+                        label: const Text("Explain Command"),
+                      ),
+                      const SizedBox(width: 8),
+                      OutlinedButton.icon(
+                        onPressed: () {
+                          setState(() {
+                            _session.filesystem.resetToDefault();
+                            _session.outputLines.add("--- Virtual Filesystem Reset Back to Default ---");
+                          });
+                          _scrollToBottom();
+                        },
+                        icon: const Icon(Icons.refresh, size: 16),
+                        label: const Text("Reset VFS"),
+                      ),
+                    ],
                   ),
                 ],
               ),
