@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import '../../domain/models/learning_models.dart';
 import '../../domain/repositories/learning_repository.dart';
+import '../spaced_repetition_service.dart';
 
 /// LearningController manages the user progress, levels, modules, lessons, and scoring state.
 /// It acts as the ViewModel/Controller in our Clean Architecture setup.
 class LearningController extends ChangeNotifier {
   final LearningRepository _repository;
+  final SpacedRepetitionService _spacedRepetitionService = SpacedRepetitionService();
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -126,15 +128,49 @@ class LearningController extends ChangeNotifier {
       }
     }
 
+    // Add lesson concepts to review queue
+    List<ReviewItem> updatedReviewQueue = List<ReviewItem>.from(_progress!.reviewQueue);
+    for (var concept in lesson.concepts) {
+      updatedReviewQueue = _spacedRepetitionService.addConceptToQueue(updatedReviewQueue, concept);
+    }
+
     _progress = _progress!.copyWith(
       completedLessonIds: updatedLessons,
       xp: updatedXp,
       streakCount: newStreak,
       lastActiveDate: today,
       unlockedLevelIds: updatedUnlockedLevels,
+      reviewQueue: updatedReviewQueue,
     );
 
     await _repository.saveStudentProgress(_progress!);
+    notifyListeners();
+  }
+
+  /// Get all review items in queue
+  List<ReviewItem> get reviewQueue => _progress?.reviewQueue ?? [];
+
+  /// Get currently due review items
+  List<ReviewItem> get dueReviewQueue {
+    return _spacedRepetitionService.getDueItems(reviewQueue);
+  }
+
+  /// Record a spaced repetition attempt on a concept
+  Future<void> recordReviewAttempt(String concept, bool isCorrect) async {
+    if (_progress == null) return;
+    
+    final updatedQueue = _progress!.reviewQueue.map((item) {
+      if (item.concept == concept) {
+        return _spacedRepetitionService.recordAttempt(item, isCorrect);
+      }
+      return item;
+    }).toList();
+
+    _progress = _progress!.copyWith(reviewQueue: updatedQueue);
+    await _repository.saveStudentProgress(_progress!);
+    
+    // Also update mastery value
+    await updateMastery(concept, isCorrect);
     notifyListeners();
   }
 

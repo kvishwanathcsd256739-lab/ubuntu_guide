@@ -8,6 +8,51 @@ enum QuestionType {
   ordering,
 }
 
+class ReviewItem {
+  final String concept;
+  final int box; // 1 to 5
+  final DateTime nextReviewDate;
+  final DateTime lastReviewedDate;
+
+  ReviewItem({
+    required this.concept,
+    this.box = 1,
+    required this.nextReviewDate,
+    required this.lastReviewedDate,
+  });
+
+  ReviewItem copyWith({
+    int? box,
+    DateTime? nextReviewDate,
+    DateTime? lastReviewedDate,
+  }) {
+    return ReviewItem(
+      concept: concept,
+      box: box ?? this.box,
+      nextReviewDate: nextReviewDate ?? this.nextReviewDate,
+      lastReviewedDate: lastReviewedDate ?? this.lastReviewedDate,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'concept': concept,
+      'box': box,
+      'nextReviewDate': nextReviewDate.toIso8601String(),
+      'lastReviewedDate': lastReviewedDate.toIso8601String(),
+    };
+  }
+
+  factory ReviewItem.fromJson(Map<String, dynamic> json) {
+    return ReviewItem(
+      concept: json['concept'] ?? '',
+      box: json['box'] ?? 1,
+      nextReviewDate: DateTime.parse(json['nextReviewDate']),
+      lastReviewedDate: DateTime.parse(json['lastReviewedDate']),
+    );
+  }
+}
+
 class StudentProgress {
   final String id;
   final String name;
@@ -17,6 +62,7 @@ class StudentProgress {
   final List<String> completedLessonIds;
   final Map<String, int> conceptMastery; // e.g. {"SSH": 85, "chmod": 40}
   final List<String> unlockedLevelIds;
+  final List<ReviewItem> reviewQueue;
 
   StudentProgress({
     required this.id,
@@ -27,6 +73,7 @@ class StudentProgress {
     required this.completedLessonIds,
     required this.conceptMastery,
     required this.unlockedLevelIds,
+    required this.reviewQueue,
   });
 
   StudentProgress copyWith({
@@ -37,6 +84,7 @@ class StudentProgress {
     List<String>? completedLessonIds,
     Map<String, int>? conceptMastery,
     List<String>? unlockedLevelIds,
+    List<ReviewItem>? reviewQueue,
   }) {
     return StudentProgress(
       id: id,
@@ -47,6 +95,7 @@ class StudentProgress {
       completedLessonIds: completedLessonIds ?? this.completedLessonIds,
       conceptMastery: conceptMastery ?? this.conceptMastery,
       unlockedLevelIds: unlockedLevelIds ?? this.unlockedLevelIds,
+      reviewQueue: reviewQueue ?? this.reviewQueue,
     );
   }
 
@@ -60,6 +109,7 @@ class StudentProgress {
       completedLessonIds: [],
       conceptMastery: {},
       unlockedLevelIds: ['level_01'], // Level 1 unlocked by default
+      reviewQueue: [],
     );
   }
 
@@ -73,6 +123,7 @@ class StudentProgress {
       'completedLessonIds': completedLessonIds,
       'conceptMastery': conceptMastery,
       'unlockedLevelIds': unlockedLevelIds,
+      'reviewQueue': reviewQueue.map((item) => item.toJson()).toList(),
     };
   }
 
@@ -86,6 +137,10 @@ class StudentProgress {
       completedLessonIds: List<String>.from(json['completedLessonIds'] ?? []),
       conceptMastery: Map<String, int>.from(json['conceptMastery'] ?? {}),
       unlockedLevelIds: List<String>.from(json['unlockedLevelIds'] ?? ['level_01']),
+      reviewQueue: (json['reviewQueue'] as List?)
+              ?.map((item) => ReviewItem.fromJson(item))
+              .toList() ??
+          [],
     );
   }
 }
