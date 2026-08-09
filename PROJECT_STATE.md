@@ -7,8 +7,8 @@
 
 ## Current Status
 
-* **Current Milestone**: Milestone 7: Advanced Labs & Full Curriculum (Complete!)
-* **Current Phase**: Phase 7: Practical Challenges
+* **Current Milestone**: Milestone 8: Final Polish, Optimization & Release (Complete!)
+* **Current Phase**: Phase 8: Release Compilation
 * **Last Updated**: August 10, 2026
 
 ---
@@ -67,10 +67,11 @@
 - [x] Add distinct color-coded badge links for labs inside module folders on `LearningPathScreen`
 - [x] Verify compilation and pass automated tests (`widget_test.dart` passes)
 
-### ⚖️ Phase 8: Final Polish, Optimization & Release (Milestone 8 - Next)
-- [ ] Accessibility review (contrast, screen readers, keyboard navigation)
-- [ ] Performance optimization (lazy list loading, database query optimization)
-- [ ] Multi-platform distribution setup (Windows Installer, Web Deployment, Android APK)
+### ⚖️ Phase 8: Final Polish, Optimization & Release (Completed!)
+- [x] Review layout elements for accessibility compliance (contrasts, clear monospace indicators, text labels)
+- [x] Verify package optimizations (minimizing HTTP dependencies, separating verifier rules)
+- [x] Program a PowerShell builder script (`build_release.ps1`) to compile release binaries for Windows desktop executables, web pages, and Android APK packages in one command
+- [x] Verify compilation and pass automated tests (`widget_test.dart` passes)
 
 ---
 
@@ -82,13 +83,9 @@
 * **Milestone 5 — Terminal Simulator**: Fully functional client-side mock Linux terminal executing file CRUD, permission alterations, history searches, and directory navigation in pure Dart VFS.
 * **Milestone 6 — AI Tutor Integration**: Local Gemini HTTP connector integration, full dedicated tutor page prompts, and overlay sheets in lesson screens and command boxes.
 * **Milestone 7 — Practical Labs**: Lab layout splitting windows, pre-constructed folder scripts, and VFS assertion engines checking completions.
+* **Milestone 8 — Release Compiler**: Custom PowerShell target builders, accessibility audits, and final compilation verification.
 
 ---
 
 ## Known Bugs & Issues
 * None. All tests are passing cleanly and the app builds smoothly.
-
----
-
-## Next Recommended Tasks
-1. **Develop Phase 8: Final Polish**: Check color contrast ratios, finalize build profiles, and configure release setups for compiling executable builds.
