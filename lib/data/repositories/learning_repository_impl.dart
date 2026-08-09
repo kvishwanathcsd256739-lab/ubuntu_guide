@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../domain/models/learning_models.dart';
 import '../../domain/repositories/learning_repository.dart';
 
@@ -824,6 +825,47 @@ class LearningRepositoryImpl implements LearningRepository {
   @override
   Future<StudentProgress> getStudentProgress() async {
     await _initPrefs();
+    User? user;
+    try {
+      user = Supabase.instance.client.auth.currentUser;
+    } catch (_) {
+      // Supabase is not initialized (e.g. during unit tests)
+    }
+
+    if (user != null) {
+      try {
+        final response = await Supabase.instance.client
+            .from('user_progress')
+            .select()
+            .eq('user_id', user.id)
+            .maybeSingle();
+
+        if (response != null) {
+          final mappedJson = {
+            'id': response['user_id'],
+            'name': user.userMetadata?['display_name'] ?? 'Linux Student',
+            'xp': response['xp'] ?? 0,
+            'streakCount': response['streak_count'] ?? 0,
+            'lastActiveDate': response['last_active_date'],
+            'completedLessonIds': response['completed_lesson_ids'] ?? [],
+            'completedLabIds': response['completed_lab_ids'] ?? [],
+            'unlockedLevelIds': response['unlocked_level_ids'] ?? ['level_01'],
+            'conceptMastery': response['concept_mastery'] ?? {},
+            'reviewQueue': response['review_queue'] ?? [],
+          };
+          final progress = StudentProgress.fromJson(mappedJson);
+          
+          // Cache locally
+          final localJson = json.encode(progress.toJson());
+          await _prefs?.setString(_progressKey, localJson);
+          
+          return progress;
+        }
+      } catch (e) {
+        // Fallback to local cache if offline
+      }
+    }
+
     final jsonStr = _prefs?.getString(_progressKey);
     if (jsonStr != null) {
       try {
@@ -841,7 +883,35 @@ class LearningRepositoryImpl implements LearningRepository {
   @override
   Future<void> saveStudentProgress(StudentProgress progress) async {
     await _initPrefs();
+    
+    // Save to local cache
     final jsonStr = json.encode(progress.toJson());
     await _prefs?.setString(_progressKey, jsonStr);
+
+    User? user;
+    try {
+      user = Supabase.instance.client.auth.currentUser;
+    } catch (_) {
+      // Supabase is not initialized (e.g. during unit tests)
+    }
+
+    if (user != null) {
+      try {
+        await Supabase.instance.client.from('user_progress').upsert({
+          'user_id': user.id,
+          'xp': progress.xp,
+          'streak_count': progress.streakCount,
+          'last_active_date': progress.lastActiveDate?.toIso8601String(),
+          'completed_lesson_ids': progress.completedLessonIds,
+          'completed_lab_ids': progress.completedLabIds,
+          'unlocked_level_ids': progress.unlockedLevelIds,
+          'concept_mastery': progress.conceptMastery,
+          'review_queue': progress.reviewQueue.map((item) => item.toJson()).toList(),
+          'updated_at': DateTime.now().toIso8601String(),
+        });
+      } catch (e) {
+        // Offline/network failure, proceed silently
+      }
+    }
   }
 }

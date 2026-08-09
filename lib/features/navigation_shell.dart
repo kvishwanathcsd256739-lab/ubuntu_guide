@@ -141,6 +141,7 @@ class _NavigationShellState extends State<NavigationShell> {
             ),
           ),
           child: BottomNavigationBar(
+            type: BottomNavigationBarType.fixed,
             currentIndex: _selectedIndex,
             onTap: _onDestinationSelected,
             items: const [

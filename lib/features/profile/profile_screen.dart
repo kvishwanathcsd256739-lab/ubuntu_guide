@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../services/learning/learning_controller.dart';
 import '../../services/progress/achievement_service.dart';
 import '../../core/theme/theme_manager.dart';
@@ -198,6 +199,14 @@ class ProfileScreen extends StatelessWidget {
                             subtitle: const Text("Restore progress stats using a copied backup code"),
                             trailing: const Icon(Icons.upload_file_outlined),
                             onTap: () => _importBackup(context),
+                          ),
+                          const Divider(),
+                          ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: const Text("Sign Out"),
+                            subtitle: const Text("Log out of your student account"),
+                            trailing: const Icon(Icons.logout_outlined, color: Colors.red),
+                            onTap: () => _confirmSignOut(context),
                           ),
                         ],
                       ),
@@ -522,6 +531,33 @@ class ProfileScreen extends StatelessWidget {
             },
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
             child: const Text("Reset"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _confirmSignOut(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Sign Out?"),
+        content: const Text(
+          "Are you sure you want to log out? Your local cached progress will remain safe, and you can log back in at any time to resume synchronization.",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Cancel"),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              Navigator.pop(context); // Pop dialog
+              await Supabase.instance.client.auth.signOut();
+              await controller.resetProgress();
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            child: const Text("Sign Out"),
           ),
         ],
       ),

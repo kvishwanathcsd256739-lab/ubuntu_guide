@@ -1,12 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'core/config/supabase_config.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_manager.dart';
 import 'data/repositories/learning_repository_impl.dart';
 import 'services/learning/learning_controller.dart';
-import 'features/navigation_shell.dart';
+import 'features/auth/screens/auth_gate.dart';
 
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  await Supabase.initialize(
+    url: SupabaseConfig.url,
+    anonKey: SupabaseConfig.anonKey,
+  );
+
   runApp(const MyApp());
 }
 
@@ -68,7 +76,7 @@ class _MyAppState extends State<MyApp> {
                     ),
                   ),
                 )
-              : NavigationShell(controller: _learningController),
+              : AuthGate(controller: _learningController),
         );
       },
     );
