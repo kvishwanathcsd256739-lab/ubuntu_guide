@@ -4,10 +4,14 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ubuntu_gude/main.dart';
 
 void main() {
   testWidgets('App shell and dashboard loading smoke test', (WidgetTester tester) async {
+    // Set mock values for SharedPreferences before loading widgets
+    SharedPreferences.setMockInitialValues({});
+
     // Build our app and trigger a frame.
     await tester.pumpWidget(const MyApp());
 

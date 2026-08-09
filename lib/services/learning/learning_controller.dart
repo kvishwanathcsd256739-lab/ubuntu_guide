@@ -89,10 +89,41 @@ class LearningController extends ChangeNotifier {
       // If difference is 0 (same day), streak count remains unchanged
     }
 
-    // Update level unlocks if all lessons in Level 1 module are done
+    // Find the level this lesson belongs to
+    String? currentLevelId;
+    for (var lvl in _levels) {
+      final modules = getModulesForLevel(lvl.id);
+      final hasLesson = modules.any((m) => getLessonsForModule(m.id).any((l) => l.id == lesson.id));
+      if (hasLesson) {
+        currentLevelId = lvl.id;
+        break;
+      }
+    }
+
     final updatedUnlockedLevels = List<String>.from(_progress!.unlockedLevelIds);
-    if (lesson.id == 'less_01_1_3' && !updatedUnlockedLevels.contains('level_02')) {
-      updatedUnlockedLevels.add('level_02'); // Unlock level 2
+    if (currentLevelId != null) {
+      final levelModules = getModulesForLevel(currentLevelId);
+      bool isLevelComplete = true;
+      for (var mod in levelModules) {
+        final modLessons = getLessonsForModule(mod.id);
+        for (var ml in modLessons) {
+          if (ml.id != lesson.id && !updatedLessons.contains(ml.id)) {
+            isLevelComplete = false;
+            break;
+          }
+        }
+        if (!isLevelComplete) break;
+      }
+
+      if (isLevelComplete) {
+        final currentLvlIndex = _levels.indexWhere((l) => l.id == currentLevelId);
+        if (currentLvlIndex != -1 && currentLvlIndex < _levels.length - 1) {
+          final nextLevelId = _levels[currentLvlIndex + 1].id;
+          if (!updatedUnlockedLevels.contains(nextLevelId)) {
+            updatedUnlockedLevels.add(nextLevelId);
+          }
+        }
+      }
     }
 
     _progress = _progress!.copyWith(
