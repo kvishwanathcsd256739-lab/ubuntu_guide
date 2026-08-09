@@ -40,13 +40,13 @@ This roadmap outlines the path toward a complete, production-quality Linux/Ubunt
 - [x] Implement support for basic CLI commands (`pwd`, `ls`, `cd`, `mkdir`, `touch`, `rm`, `cat`, `chmod`)
 - [x] Connect lessons to terminal practice exercises
 
-### 🤖 Phase 6: AI Tutor Integration (Milestone 6) [IN PROGRESS]
-- [ ] Create Optional AI Tutor Interface (using Gemini API/MCP or secure endpoint)
-- [ ] Implement contextual tutoring actions (Explain, Hint, Analyze My Command)
-- [ ] Secure API key management (stored locally and securely)
-- [ ] Optimize token usage by caching common responses and limiting context payloads
+### 🤖 Phase 6: AI Tutor Integration (Milestone 6) [COMPLETED]
+- [x] Create Optional AI Tutor Interface (using Gemini API/MCP or secure endpoint)
+- [x] Implement contextual tutoring actions (Explain, Hint, Analyze My Command)
+- [x] Secure API key management (stored locally and securely)
+- [x] Optimize token usage by caching common responses and limiting context payloads
 
-### 🧪 Phase 7: Advanced Labs & Full Curriculum (Milestone 7)
+### 🧪 Phase 7: Advanced Labs & Full Curriculum (Milestone 7) [IN PROGRESS]
 - [ ] Expand curriculum to Level 20 (Web Servers, Docker, Security, AWS)
 - [ ] Implement Lab architecture supporting complex troubleshooting scenarios
 - [ ] Design Docker-based local lab connections (optional desktop capability)

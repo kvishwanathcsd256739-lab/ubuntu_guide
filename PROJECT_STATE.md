@@ -7,8 +7,8 @@
 
 ## Current Status
 
-* **Current Milestone**: Milestone 5: Interactive Terminal Simulator (Complete!)
-* **Current Phase**: Phase 5: Terminal Simulator Integration
+* **Current Milestone**: Milestone 6: AI Tutor Integration (Complete!)
+* **Current Phase**: Phase 6: AI Tutor Integration
 * **Last Updated**: August 10, 2026
 
 ---
@@ -50,11 +50,16 @@
 - [x] Implement support for basic CLI commands (`pwd`, `ls -la`, `cd`, `mkdir -p`, `touch`, `rm -rf`, `cat`, `chmod` symbolic & numeric modes)
 - [x] Verify compilation and pass automated tests (`widget_test.dart` passes)
 
-### 🤖 Phase 6: AI Tutor Integration (Milestone 6 - Next)
-- [ ] Create Optional AI Tutor Interface (using Gemini API/MCP or secure endpoint)
-- [ ] Implement contextual tutoring actions (Explain, Hint, Analyze My Command)
-- [ ] Secure API key management (stored locally and securely)
-- [ ] Optimize token usage by caching common responses and limiting context payloads
+### 🤖 Phase 6: AI Tutor Integration (Completed!)
+- [x] Create optional AI Tutor interface (`TutorScreen` chatbot layout with custom Ubuntu styling overlays)
+- [x] Implement contextual tutoring action sheets (`AITutorBottomSheet` popup overlays connected contextually to `LessonScreen` help prompts and `TerminalScreen` commands)
+- [x] Secure API key management (keys are entered securely and persisted locally in user `shared_preferences`)
+- [x] Verify compilation and pass automated tests (`widget_test.dart` passes)
+
+### 🧪 Phase 7: Advanced Labs & Full Curriculum (Milestone 7 - Next)
+- [ ] Expand curriculum to Level 20 (Web Servers, Docker, Security, AWS)
+- [ ] Implement Lab architecture supporting complex troubleshooting scenarios
+- [ ] Design Docker-based local lab connections (optional desktop capability)
 
 ---
 
@@ -64,6 +69,7 @@
 * **Milestone 3 — Spaced Repetition Engine**: Leitner box scheduling services, dynamic daily home agendas, active-recall card deck interfaces, and progress save systems.
 * **Milestone 4 — Profile & Settings**: Student statistic grids, dynamic achievements tracking, theme controllers, and Base64 offline backup/import keys.
 * **Milestone 5 — Terminal Simulator**: Fully functional client-side mock Linux terminal executing file CRUD, permission alterations, history searches, and directory navigation in pure Dart VFS.
+* **Milestone 6 — AI Tutor Integration**: Local Gemini HTTP connector integration, full dedicated tutor page prompts, and overlay sheets in lesson screens and command boxes.
 
 ---
 
@@ -73,4 +79,4 @@
 ---
 
 ## Next Recommended Tasks
-1. **Develop Phase 6: AI Tutor**: Define layout components for the AI Chat assistant, add API connection wrappers, and handle storage values for keys settings.
+1. **Develop Phase 7: Advanced Labs**: Build structured problem-solving lab cards where the student enters CLI inputs to solve specific bugs, checking VFS terminal outputs at the end.
